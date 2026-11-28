@@ -56,6 +56,18 @@ namespace LlamaParse
         public global::LlamaParse.ImageMetadataBBox? Bbox { get; set; }
 
         /// <summary>
+        /// Layout class of the region a layout image was cut from: 'chart', 'table', 'image' or 'seal'. Null for other images.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("label")]
+        public string? Label { get; set; }
+
+        /// <summary>
+        /// Figure classes of the region a layout image was cut from, e.g. ['line_chart'] or ['logo']; empty when the region has no figure classification. Null for other images.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("sublabels")]
+        public global::System.Collections.Generic.IList<string>? Sublabels { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -82,6 +94,12 @@ namespace LlamaParse
         /// <param name="bbox">
         /// Bounding box of the image on its page
         /// </param>
+        /// <param name="label">
+        /// Layout class of the region a layout image was cut from: 'chart', 'table', 'image' or 'seal'. Null for other images.
+        /// </param>
+        /// <param name="sublabels">
+        /// Figure classes of the region a layout image was cut from, e.g. ['line_chart'] or ['logo']; empty when the region has no figure classification. Null for other images.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -91,7 +109,9 @@ namespace LlamaParse
             string? contentType,
             string? presignedUrl,
             global::LlamaParse.ImageMetadataCategory? category,
-            global::LlamaParse.ImageMetadataBBox? bbox)
+            global::LlamaParse.ImageMetadataBBox? bbox,
+            string? label,
+            global::System.Collections.Generic.IList<string>? sublabels)
         {
             this.Index = index;
             this.Filename = filename ?? throw new global::System.ArgumentNullException(nameof(filename));
@@ -99,6 +119,8 @@ namespace LlamaParse
             this.PresignedUrl = presignedUrl;
             this.Category = category;
             this.Bbox = bbox;
+            this.Label = label;
+            this.Sublabels = sublabels;
         }
 
         /// <summary>

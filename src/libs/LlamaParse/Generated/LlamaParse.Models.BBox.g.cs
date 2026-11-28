@@ -67,6 +67,12 @@ namespace LlamaParse
         public string? Label { get; set; }
 
         /// <summary>
+        /// Filename of the saved layout image cut from this region; equals `filename` of an `images_content_metadata` entry.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("image_filename")]
+        public string? ImageFilename { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -102,6 +108,9 @@ namespace LlamaParse
         /// <param name="label">
         /// Label for the bounding box
         /// </param>
+        /// <param name="imageFilename">
+        /// Filename of the saved layout image cut from this region; equals `filename` of an `images_content_metadata` entry.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -114,7 +123,8 @@ namespace LlamaParse
             double? confidence,
             int? startIndex,
             int? endIndex,
-            string? label)
+            string? label,
+            string? imageFilename)
         {
             this.X = x;
             this.Y = y;
@@ -125,6 +135,7 @@ namespace LlamaParse
             this.StartIndex = startIndex;
             this.EndIndex = endIndex;
             this.Label = label;
+            this.ImageFilename = imageFilename;
         }
 
         /// <summary>
