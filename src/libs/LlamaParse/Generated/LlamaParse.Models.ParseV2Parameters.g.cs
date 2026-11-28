@@ -29,9 +29,9 @@ namespace LlamaParse
         /// Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.<br/>
         /// Current `latest` by tier:<br/>
         /// - `fast`: `2026-11-12`<br/>
-        /// - `cost_effective`: `2026-11-22`<br/>
+        /// - `cost_effective`: `2026-11-24`<br/>
         /// - `agentic`: `2026-11-22`<br/>
-        /// - `agentic_plus`: `2026-11-19`<br/>
+        /// - `agentic_plus`: `2026-11-27`<br/>
         /// Full list: `GET /api/v2/parse/versions`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("version")]
@@ -128,9 +128,9 @@ namespace LlamaParse
         /// Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.<br/>
         /// Current `latest` by tier:<br/>
         /// - `fast`: `2026-11-12`<br/>
-        /// - `cost_effective`: `2026-11-22`<br/>
+        /// - `cost_effective`: `2026-11-24`<br/>
         /// - `agentic`: `2026-11-22`<br/>
-        /// - `agentic_plus`: `2026-11-19`<br/>
+        /// - `agentic_plus`: `2026-11-27`<br/>
         /// Full list: `GET /api/v2/parse/versions`.
         /// </param>
         /// <param name="webhookConfigurationIds">
