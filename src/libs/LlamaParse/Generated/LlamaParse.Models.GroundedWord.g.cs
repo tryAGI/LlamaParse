@@ -23,10 +23,16 @@ namespace LlamaParse
         public required global::LlamaParse.BBox Bbox { get; set; }
 
         /// <summary>
-        /// Per-character grounding within the word, present when `granular_bboxes` includes 'char' (Agentic Plus only). Each box is an even split of the word box across the word's characters.
+        /// Per-character grounding within the word, present when `granular_bboxes` includes 'char' (Agentic Plus only). Boxes follow the glyph advances when available, otherwise they divide the word box evenly.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("chars")]
         public global::System.Collections.Generic.IList<global::LlamaParse.GroundedChar>? Chars { get; set; }
+
+        /// <summary>
+        /// Set to 'glyph_advances' when supplied glyph advances positioned every character box. An absent marker leaves the positioning method unknown. Older outputs can omit it, and joined words can combine glyph-positioned and interpolated boxes.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("char_geometry")]
+        public string? CharGeometry { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -44,7 +50,10 @@ namespace LlamaParse
         /// Word bounding box
         /// </param>
         /// <param name="chars">
-        /// Per-character grounding within the word, present when `granular_bboxes` includes 'char' (Agentic Plus only). Each box is an even split of the word box across the word's characters.
+        /// Per-character grounding within the word, present when `granular_bboxes` includes 'char' (Agentic Plus only). Boxes follow the glyph advances when available, otherwise they divide the word box evenly.
+        /// </param>
+        /// <param name="charGeometry">
+        /// Set to 'glyph_advances' when supplied glyph advances positioned every character box. An absent marker leaves the positioning method unknown. Older outputs can omit it, and joined words can combine glyph-positioned and interpolated boxes.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -52,11 +61,13 @@ namespace LlamaParse
         public GroundedWord(
             global::System.Collections.Generic.IList<long> span,
             global::LlamaParse.BBox bbox,
-            global::System.Collections.Generic.IList<global::LlamaParse.GroundedChar>? chars)
+            global::System.Collections.Generic.IList<global::LlamaParse.GroundedChar>? chars,
+            string? charGeometry)
         {
             this.Span = span ?? throw new global::System.ArgumentNullException(nameof(span));
             this.Bbox = bbox ?? throw new global::System.ArgumentNullException(nameof(bbox));
             this.Chars = chars;
+            this.CharGeometry = charGeometry;
         }
 
         /// <summary>

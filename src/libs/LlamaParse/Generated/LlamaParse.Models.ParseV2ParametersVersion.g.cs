@@ -11,19 +11,11 @@ namespace LlamaParse
         /// <summary>
         ///
         /// </summary>
-        x20261112,
+        x20261130,
         /// <summary>
         ///
         /// </summary>
-        x20261122,
-        /// <summary>
-        ///
-        /// </summary>
-        x20261124,
-        /// <summary>
-        ///
-        /// </summary>
-        x20261127,
+        x20261201,
         /// <summary>
         ///
         /// </summary>
@@ -42,10 +34,8 @@ namespace LlamaParse
         {
             return value switch
             {
-                ParseV2ParametersVersion.x20261112 => "2026-11-12",
-                ParseV2ParametersVersion.x20261122 => "2026-11-22",
-                ParseV2ParametersVersion.x20261124 => "2026-11-24",
-                ParseV2ParametersVersion.x20261127 => "2026-11-27",
+                ParseV2ParametersVersion.x20261130 => "2026-11-30",
+                ParseV2ParametersVersion.x20261201 => "2026-12-01",
                 ParseV2ParametersVersion.Latest => "latest",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -57,10 +47,8 @@ namespace LlamaParse
         {
             return value switch
             {
-                "2026-11-12" => ParseV2ParametersVersion.x20261112,
-                "2026-11-22" => ParseV2ParametersVersion.x20261122,
-                "2026-11-24" => ParseV2ParametersVersion.x20261124,
-                "2026-11-27" => ParseV2ParametersVersion.x20261127,
+                "2026-11-30" => ParseV2ParametersVersion.x20261130,
+                "2026-12-01" => ParseV2ParametersVersion.x20261201,
                 "latest" => ParseV2ParametersVersion.Latest,
                 _ => null,
             };

@@ -55,6 +55,12 @@ namespace LlamaParse
         public object? FeatureFlags { get; set; }
 
         /// <summary>
+        /// Whether each product is on for the organization, after defaults.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("products")]
+        public global::System.Collections.Generic.Dictionary<string, bool>? Products { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -85,6 +91,9 @@ namespace LlamaParse
         /// <param name="featureFlags">
         /// Feature flags for the organization.
         /// </param>
+        /// <param name="products">
+        /// Whether each product is on for the organization, after defaults.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -95,7 +104,8 @@ namespace LlamaParse
             global::System.DateTime? updatedAt,
             global::LlamaParse.ParsePlanLevel? parsePlanLevel,
             string? stripeCustomerId,
-            object? featureFlags)
+            object? featureFlags,
+            global::System.Collections.Generic.Dictionary<string, bool>? products)
         {
             this.Id = id;
             this.CreatedAt = createdAt;
@@ -104,6 +114,7 @@ namespace LlamaParse
             this.ParsePlanLevel = parsePlanLevel;
             this.StripeCustomerId = stripeCustomerId;
             this.FeatureFlags = featureFlags;
+            this.Products = products;
         }
 
         /// <summary>
