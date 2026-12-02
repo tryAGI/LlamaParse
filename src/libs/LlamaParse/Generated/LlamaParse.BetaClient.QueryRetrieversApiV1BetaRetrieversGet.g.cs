@@ -28,21 +28,21 @@ namespace LlamaParse
         partial void PrepareQueryRetrieversApiV1BetaRetrieversGetArguments(
             global::System.Net.Http.HttpClient httpClient,
             ref string? name,
+            global::System.Guid? projectId,
+            global::System.Guid? organizationId,
             ref int? pageSize,
             ref string? pageToken,
             ref bool? includeTotal,
-            global::System.Guid? projectId,
-            global::System.Guid? organizationId,
             ref string? session);
         partial void PrepareQueryRetrieversApiV1BetaRetrieversGetRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string? name,
+            global::System.Guid? projectId,
+            global::System.Guid? organizationId,
             int? pageSize,
             string? pageToken,
             bool? includeTotal,
-            global::System.Guid? projectId,
-            global::System.Guid? organizationId,
             string? session);
         partial void ProcessQueryRetrieversApiV1BetaRetrieversGetResponse(
             global::System.Net.Http.HttpClient httpClient,
@@ -58,6 +58,8 @@ namespace LlamaParse
         /// List the retrievers in a project, newest first.
         /// </summary>
         /// <param name="name"></param>
+        /// <param name="projectId"></param>
+        /// <param name="organizationId"></param>
         /// <param name="pageSize">
         /// Number of items per page<br/>
         /// Default Value: 50
@@ -69,30 +71,28 @@ namespace LlamaParse
         /// Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="projectId"></param>
-        /// <param name="organizationId"></param>
         /// <param name="session"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LlamaParse.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::LlamaParse.RetrieverQueryResponse> QueryRetrieversApiV1BetaRetrieversGetAsync(
             string? name = default,
+            global::System.Guid? projectId = default,
+            global::System.Guid? organizationId = default,
             int? pageSize = default,
             string? pageToken = default,
             bool? includeTotal = default,
-            global::System.Guid? projectId = default,
-            global::System.Guid? organizationId = default,
             string? session = default,
             global::LlamaParse.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await QueryRetrieversApiV1BetaRetrieversGetAsResponseAsync(
                 name: name,
+                projectId: projectId,
+                organizationId: organizationId,
                 pageSize: pageSize,
                 pageToken: pageToken,
                 includeTotal: includeTotal,
-                projectId: projectId,
-                organizationId: organizationId,
                 session: session,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
@@ -105,6 +105,8 @@ namespace LlamaParse
         /// List the retrievers in a project, newest first.
         /// </summary>
         /// <param name="name"></param>
+        /// <param name="projectId"></param>
+        /// <param name="organizationId"></param>
         /// <param name="pageSize">
         /// Number of items per page<br/>
         /// Default Value: 50
@@ -116,19 +118,17 @@ namespace LlamaParse
         /// Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="projectId"></param>
-        /// <param name="organizationId"></param>
         /// <param name="session"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::LlamaParse.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::LlamaParse.AutoSDKHttpResponse<global::LlamaParse.RetrieverQueryResponse>> QueryRetrieversApiV1BetaRetrieversGetAsResponseAsync(
             string? name = default,
+            global::System.Guid? projectId = default,
+            global::System.Guid? organizationId = default,
             int? pageSize = default,
             string? pageToken = default,
             bool? includeTotal = default,
-            global::System.Guid? projectId = default,
-            global::System.Guid? organizationId = default,
             string? session = default,
             global::LlamaParse.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
@@ -138,11 +138,11 @@ namespace LlamaParse
             PrepareQueryRetrieversApiV1BetaRetrieversGetArguments(
                 httpClient: HttpClient,
                 name: ref name,
+                projectId: projectId,
+                organizationId: organizationId,
                 pageSize: ref pageSize,
                 pageToken: ref pageToken,
                 includeTotal: ref includeTotal,
-                projectId: projectId,
-                organizationId: organizationId,
                 session: ref session);
 
 
@@ -173,11 +173,11 @@ namespace LlamaParse
                                 baseUri: HttpClient.BaseAddress);
                             __pathBuilder
                                 .AddOptionalParameter("name", name)
+                                .AddOptionalParameter("project_id", projectId?.ToString())
+                                .AddOptionalParameter("organization_id", organizationId?.ToString())
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddOptionalParameter("page_token", pageToken)
                                 .AddOptionalParameter("include_total", includeTotal?.ToString().ToLowerInvariant())
-                                .AddOptionalParameter("project_id", projectId?.ToString())
-                                .AddOptionalParameter("organization_id", organizationId?.ToString())
                                 ;
                             var __path = __pathBuilder.ToString();
                 __path = global::LlamaParse.AutoSDKRequestOptionsSupport.AppendQueryParameters(
@@ -232,11 +232,11 @@ namespace LlamaParse
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
                     name: name,
+                    projectId: projectId,
+                    organizationId: organizationId,
                     pageSize: pageSize,
                     pageToken: pageToken,
                     includeTotal: includeTotal,
-                    projectId: projectId,
-                    organizationId: organizationId,
                     session: session);
 
                 return __httpRequest;

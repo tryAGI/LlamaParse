@@ -43,6 +43,12 @@ namespace LlamaParse
         public global::System.Collections.Generic.IList<global::LlamaParse.Revision>? Revisions { get; set; }
 
         /// <summary>
+        /// Quality concerns about page content outside any table (e.g. struck_text_not_marked, page_rows_not_in_output); absent when none were found
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("parse_concerns")]
+        public global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>? ParseConcerns { get; set; }
+
+        /// <summary>
         /// Success indicator
         /// </summary>
         /// <default>true</default>
@@ -73,6 +79,9 @@ namespace LlamaParse
         /// <param name="revisions">
         /// Extracted revisions and comments on the page
         /// </param>
+        /// <param name="parseConcerns">
+        /// Quality concerns about page content outside any table (e.g. struck_text_not_marked, page_rows_not_in_output); absent when none were found
+        /// </param>
         /// <param name="success">
         /// Success indicator
         /// </param>
@@ -85,6 +94,7 @@ namespace LlamaParse
             double pageWidth,
             double pageHeight,
             global::System.Collections.Generic.IList<global::LlamaParse.Revision>? revisions,
+            global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>? parseConcerns,
             bool success = true)
         {
             this.PageNumber = pageNumber;
@@ -92,6 +102,7 @@ namespace LlamaParse
             this.PageWidth = pageWidth;
             this.PageHeight = pageHeight;
             this.Revisions = revisions;
+            this.ParseConcerns = parseConcerns;
             this.Success = success;
         }
 

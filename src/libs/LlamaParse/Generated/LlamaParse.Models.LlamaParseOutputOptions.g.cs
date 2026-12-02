@@ -64,6 +64,12 @@ namespace LlamaParse
         public bool? SaveOutputPdf { get; set; }
 
         /// <summary>
+        /// Most rows in one table of a sheet, its repeated header row included. A longer sheet comes back split across consecutive pages, each starting with the sheet's first row as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max_rows_per_table")]
+        public int? MaxRowsPerTable { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -99,6 +105,9 @@ namespace LlamaParse
         /// <param name="saveOutputPdf">
         /// Save a PDF copy of the parsed document, retrievable via `expand=output_pdf_content_metadata`. Not produced for spreadsheet, plain-text, or audio inputs
         /// </param>
+        /// <param name="maxRowsPerTable">
+        /// Most rows in one table of a sheet, its repeated header row included. A longer sheet comes back split across consecutive pages, each starting with the sheet's first row as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -111,7 +120,8 @@ namespace LlamaParse
             global::System.Collections.Generic.IList<global::LlamaParse.LlamaParseOutputOptionsImagesToSaveVariant1Item>? imagesToSave,
             global::System.Collections.Generic.IList<string>? additionalOutputs,
             global::System.Collections.Generic.IList<global::LlamaParse.LlamaParseOutputOptionsGranularBboxe>? granularBboxes,
-            bool? saveOutputPdf)
+            bool? saveOutputPdf,
+            int? maxRowsPerTable)
         {
             this.Markdown = markdown;
             this.SpatialText = spatialText;
@@ -122,6 +132,7 @@ namespace LlamaParse
             this.AdditionalOutputs = additionalOutputs;
             this.GranularBboxes = granularBboxes;
             this.SaveOutputPdf = saveOutputPdf;
+            this.MaxRowsPerTable = maxRowsPerTable;
         }
 
         /// <summary>

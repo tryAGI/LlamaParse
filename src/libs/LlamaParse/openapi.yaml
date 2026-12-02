@@ -1394,8 +1394,9 @@
           "Projects"
         ],
         "summary": "List Projects",
-        "description": "List projects or get one by name",
+        "description": "List projects or get one by name. Deprecated: use `GET /api/v2/projects`.",
         "operationId": "list_projects_api_v1_projects_get",
+        "deprecated": true,
         "security": [
           {
             "HTTPBearer": []
@@ -14546,6 +14547,40 @@
             }
           },
           {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Organization Id"
+            }
+          },
+          {
             "name": "page_size",
             "in": "query",
             "required": false,
@@ -14588,40 +14623,6 @@
               "title": "Include Total"
             },
             "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for."
-          },
-          {
-            "name": "project_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Project Id"
-            }
-          },
-          {
-            "name": "organization_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Organization Id"
-            }
           },
           {
             "name": "session",
@@ -25209,10 +25210,8 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-11-27",
-                  "2026-11-24",
-                  "2026-11-22",
-                  "2026-11-12"
+                  "2026-12-01",
+                  "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
               },
@@ -25224,7 +25223,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-12`\n- `cost_effective`: `2026-11-24`\n- `agentic`: `2026-11-22`\n- `agentic_plus`: `2026-11-27`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "custom_prompt": {
             "anyOf": [
@@ -40343,7 +40342,20 @@
               }
             ],
             "title": "Chars",
-            "description": "Per-character grounding within the word, present when `granular_bboxes` includes 'char' (Agentic Plus only). Each box is an even split of the word box across the word's characters."
+            "description": "Per-character grounding within the word, present when `granular_bboxes` includes 'char' (Agentic Plus only). Boxes follow the glyph advances when available, otherwise they divide the word box evenly."
+          },
+          "char_geometry": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "glyph_advances"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Char Geometry",
+            "description": "Set to 'glyph_advances' when supplied glyph advances positioned every character box. An absent marker leaves the positioning method unknown. Older outputs can omit it, and joined words can combine glyph-positioned and interpolated boxes."
           }
         },
         "type": "object",
@@ -42103,6 +42115,22 @@
             ],
             "title": "Save Output Pdf",
             "description": "Save a PDF copy of the parsed document, retrievable via `expand=output_pdf_content_metadata`. Not produced for spreadsheet, plain-text, or audio inputs"
+          },
+          "max_rows_per_table": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Rows Per Table",
+            "description": "Most rows in one table of a sheet, its repeated header row included. A longer sheet comes back split across consecutive pages, each starting with the sheet's first row as its header. Applies to spreadsheet inputs (CSV, TSV, XLSX)",
+            "examples": [
+              50
+            ]
           }
         },
         "additionalProperties": false,
@@ -45149,6 +45177,20 @@
             ],
             "title": "Feature Flags",
             "description": "Feature flags for the organization."
+          },
+          "products": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "propertyNames": {
+              "enum": [
+                "index",
+                "agents"
+              ]
+            },
+            "type": "object",
+            "title": "Products",
+            "description": "Whether each product is on for the organization, after defaults."
           }
         },
         "type": "object",
@@ -45971,10 +46013,8 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-11-27",
-                  "2026-11-24",
-                  "2026-11-22",
-                  "2026-11-12"
+                  "2026-12-01",
+                  "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
               },
@@ -45983,7 +46023,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-12`\n- `cost_effective`: `2026-11-24`\n- `agentic`: `2026-11-22`\n- `agentic_plus`: `2026-11-27`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -46308,10 +46348,8 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-11-27",
-                  "2026-11-24",
-                  "2026-11-22",
-                  "2026-11-12"
+                  "2026-12-01",
+                  "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
               },
@@ -46320,7 +46358,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-12`\n- `cost_effective`: `2026-11-24`\n- `agentic`: `2026-11-22`\n- `agentic_plus`: `2026-11-27`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -46422,6 +46460,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-11-30",
                 "2026-11-12",
                 "2026-06-15",
                 "2025-12-11"
@@ -46436,6 +46475,8 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-01",
+                "2026-11-30",
                 "2026-11-24",
                 "2026-11-22",
                 "2026-11-09",
@@ -46468,6 +46509,8 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-01",
+                "2026-11-30",
                 "2026-11-22",
                 "2026-11-09",
                 "2026-11-05",
@@ -46534,6 +46577,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-11-30",
                 "2026-11-27",
                 "2026-11-26",
                 "2026-11-19",
@@ -52533,6 +52577,21 @@
             ],
             "title": "Revisions",
             "description": "Extracted revisions and comments on the page"
+          },
+          "parse_concerns": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ParseConcernItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parse Concerns",
+            "description": "Quality concerns about page content outside any table (e.g. struck_text_not_marked, page_rows_not_in_output); absent when none were found"
           },
           "success": {
             "type": "boolean",

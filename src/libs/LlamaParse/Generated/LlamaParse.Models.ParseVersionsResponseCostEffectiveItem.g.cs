@@ -92,6 +92,14 @@ namespace LlamaParse
         ///
         /// </summary>
         x20261124,
+        /// <summary>
+        ///
+        /// </summary>
+        x20261130,
+        /// <summary>
+        ///
+        /// </summary>
+        x20261201,
     }
 
     /// <summary>
@@ -127,6 +135,8 @@ namespace LlamaParse
                 ParseVersionsResponseCostEffectiveItem.x20261109 => "2026-11-09",
                 ParseVersionsResponseCostEffectiveItem.x20261122 => "2026-11-22",
                 ParseVersionsResponseCostEffectiveItem.x20261124 => "2026-11-24",
+                ParseVersionsResponseCostEffectiveItem.x20261130 => "2026-11-30",
+                ParseVersionsResponseCostEffectiveItem.x20261201 => "2026-12-01",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -158,6 +168,8 @@ namespace LlamaParse
                 "2026-11-09" => ParseVersionsResponseCostEffectiveItem.x20261109,
                 "2026-11-22" => ParseVersionsResponseCostEffectiveItem.x20261122,
                 "2026-11-24" => ParseVersionsResponseCostEffectiveItem.x20261124,
+                "2026-11-30" => ParseVersionsResponseCostEffectiveItem.x20261130,
+                "2026-12-01" => ParseVersionsResponseCostEffectiveItem.x20261201,
                 _ => null,
             };
         }
