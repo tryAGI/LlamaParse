@@ -6,7 +6,8 @@ namespace LlamaParse
     {
         /// <summary>
         /// Delete Index<br/>
-        /// Delete an index.
+        /// Delete an index.<br/>
+        /// Also deletes the data the index exported to its destination store. Answers 409 when that store is not available; the index and its exported data are then kept.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="projectId"></param>
@@ -24,7 +25,8 @@ namespace LlamaParse
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete Index<br/>
-        /// Delete an index.
+        /// Delete an index.<br/>
+        /// Also deletes the data the index exported to its destination store. Answers 409 when that store is not available; the index and its exported data are then kept.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="projectId"></param>

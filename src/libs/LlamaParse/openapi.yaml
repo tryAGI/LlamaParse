@@ -5940,15 +5940,6 @@
         ],
         "parameters": [
           {
-            "name": "document_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Document Id"
-            }
-          },
-          {
             "name": "pipeline_id",
             "in": "path",
             "required": true,
@@ -5956,6 +5947,15 @@
               "type": "string",
               "format": "uuid",
               "title": "Pipeline Id"
+            }
+          },
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
             }
           },
           {
@@ -12098,7 +12098,7 @@
           "Indexes"
         ],
         "summary": "Delete Index",
-        "description": "Delete an index.",
+        "description": "Delete an index.\n\nAlso deletes the data the index exported to its destination store. Answers 409 when that store is not available; the index and its exported data are then kept.",
         "operationId": "delete_index_api_v1_indexes__index_id__delete",
         "security": [
           {
@@ -12169,6 +12169,16 @@
         "responses": {
           "204": {
             "description": "Successful Response"
+          },
+          "409": {
+            "description": "The index's destination store is not available, so its exported data was not deleted and the index was kept.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndexDeleteConflictResponse"
+                }
+              }
+            }
           },
           "422": {
             "description": "Validation Error",
@@ -15052,7 +15062,7 @@
           "Directories"
         ],
         "summary": "Create Directory",
-        "description": "Create a new directory within the specified project.\n\nA connector subscription syncs into at most one directory. Creating a second one for the same\nsubscription returns `409` with the existing directory's id in `detail.directory_id`.",
+        "description": "Create a new directory within the specified project.\n\nA connector subscription syncs into at most one directory. Creating a second one for the same\nsubscription returns `409` with the existing directory's id in `detail.directory_id`. A\nsubscription that is not in the project returns `404`.",
         "operationId": "create_directory_api_v1_beta_directories_post",
         "security": [
           {
@@ -15128,6 +15138,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DirectoryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The connector subscription is not in this project. 'detail.directory_id' is null.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryConflictResponse"
                 }
               }
             }
@@ -33347,7 +33367,7 @@
               }
             ],
             "title": "Directory Id",
-            "description": "The directory the connector subscription already syncs into. Null for a name conflict.",
+            "description": "The directory the connector subscription already syncs into. Null for a name conflict or a subscription outside the project.",
             "examples": [
               "dir-abc123"
             ]
@@ -33358,7 +33378,7 @@
           "message"
         ],
         "title": "DirectoryConflictDetail",
-        "description": "Why a directory create conflicted."
+        "description": "Why a directory create was refused."
       },
       "DirectoryConflictResponse": {
         "properties": {
@@ -33371,7 +33391,7 @@
           "detail"
         ],
         "title": "DirectoryConflictResponse",
-        "description": "Body of the 409 returned when a directory create conflicts."
+        "description": "Body of the 409 or 404 returned when a directory create is refused."
       },
       "DirectoryCreateRequest": {
         "properties": {
@@ -41015,6 +41035,21 @@
         ],
         "title": "IndexCreateRequest",
         "description": "Create a searchable index over a source directory.\n\nSets up the full pipeline — parsing, chunking, embedding, and vector\nstore indexing — in a single call. An initial sync is triggered\nautomatically.\n\nOmit ``products`` to use a default parse configuration (cost-effective\ntier). Pass it explicitly to control parsing or to include extraction."
+      },
+      "IndexDeleteConflictResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "description": "Why the index was kept and what the caller can do."
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "IndexDeleteConflictResponse",
+        "description": "Body of the 409 returned when an index's destination store is not available."
       },
       "IndexMetadata": {
         "properties": {},
@@ -53242,6 +53277,7 @@
               "image_classified",
               "form_parsing_pages",
               "confidence_score_high",
+              "custom_prompt_pages",
               "extraction_num_pages",
               "extraction_effort_max_credits",
               "spreadsheet_regions_extracted",

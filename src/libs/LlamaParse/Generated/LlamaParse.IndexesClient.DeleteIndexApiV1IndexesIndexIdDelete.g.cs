@@ -44,7 +44,8 @@ namespace LlamaParse
 
         /// <summary>
         /// Delete Index<br/>
-        /// Delete an index.
+        /// Delete an index.<br/>
+        /// Also deletes the data the index exported to its destination store. Answers 409 when that store is not available; the index and its exported data are then kept.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="projectId"></param>
@@ -72,7 +73,8 @@ namespace LlamaParse
         }
         /// <summary>
         /// Delete Index<br/>
-        /// Delete an index.
+        /// Delete an index.<br/>
+        /// Also deletes the data the index exported to its destination store. Answers 409 when that store is not available; the index and its exported data are then kept.
         /// </summary>
         /// <param name="indexId"></param>
         /// <param name="projectId"></param>
@@ -362,6 +364,43 @@ namespace LlamaParse
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // The index's destination store is not available, so its exported data was not deleted and the index was kept.
+                            if ((int)__response.StatusCode == 409)
+                            {
+                                string? __content_409 = null;
+                                global::System.Exception? __exception_409 = null;
+                                global::LlamaParse.IndexDeleteConflictResponse? __value_409 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::LlamaParse.IndexDeleteConflictResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_409 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_409 = __content_409 is not { Length: > 0 } ? null : global::LlamaParse.IndexDeleteConflictResponse.FromJson(__content_409, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_409 = __ex;
+                                }
+
+
+                                throw global::LlamaParse.ApiException<global::LlamaParse.IndexDeleteConflictResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_409 is { Length: > 0 } ? __content_409 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_409,
+                                    responseBody: __content_409,
+                                    responseObject: __value_409,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // Validation Error
                             if ((int)__response.StatusCode == 422)
                             {

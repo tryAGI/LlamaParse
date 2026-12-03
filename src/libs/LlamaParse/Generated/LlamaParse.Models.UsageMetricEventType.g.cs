@@ -35,6 +35,10 @@ namespace LlamaParse
         /// <summary>
         ///
         /// </summary>
+        CustomPromptPages,
+        /// <summary>
+        ///
+        /// </summary>
         DirectoryCountSnapshot,
         /// <summary>
         ///
@@ -156,6 +160,7 @@ namespace LlamaParse
                 UsageMetricEventType.ChartParsingPlus => "chart_parsing_plus",
                 UsageMetricEventType.ChatMessageSent => "chat_message_sent",
                 UsageMetricEventType.ConfidenceScoreHigh => "confidence_score_high",
+                UsageMetricEventType.CustomPromptPages => "custom_prompt_pages",
                 UsageMetricEventType.DirectoryCountSnapshot => "directory_count_snapshot",
                 UsageMetricEventType.DirectoryFileCountSnapshot => "directory_file_count_snapshot",
                 UsageMetricEventType.DirectoryFilesExported => "directory_files_exported",
@@ -198,6 +203,7 @@ namespace LlamaParse
                 "chart_parsing_plus" => UsageMetricEventType.ChartParsingPlus,
                 "chat_message_sent" => UsageMetricEventType.ChatMessageSent,
                 "confidence_score_high" => UsageMetricEventType.ConfidenceScoreHigh,
+                "custom_prompt_pages" => UsageMetricEventType.CustomPromptPages,
                 "directory_count_snapshot" => UsageMetricEventType.DirectoryCountSnapshot,
                 "directory_file_count_snapshot" => UsageMetricEventType.DirectoryFileCountSnapshot,
                 "directory_files_exported" => UsageMetricEventType.DirectoryFilesExported,
