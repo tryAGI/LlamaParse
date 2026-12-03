@@ -4,7 +4,7 @@
 namespace LlamaParse
 {
     /// <summary>
-    /// Why a directory create conflicted.
+    /// Why a directory create was refused.
     /// </summary>
     public sealed partial class DirectoryConflictDetail
     {
@@ -16,7 +16,7 @@ namespace LlamaParse
         public required string Message { get; set; }
 
         /// <summary>
-        /// The directory the connector subscription already syncs into. Null for a name conflict.
+        /// The directory the connector subscription already syncs into. Null for a name conflict or a subscription outside the project.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("directory_id")]
         public string? DirectoryId { get; set; }
@@ -34,7 +34,7 @@ namespace LlamaParse
         /// What conflicted and how to resolve it.
         /// </param>
         /// <param name="directoryId">
-        /// The directory the connector subscription already syncs into. Null for a name conflict.
+        /// The directory the connector subscription already syncs into. Null for a name conflict or a subscription outside the project.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

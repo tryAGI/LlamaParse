@@ -8,7 +8,8 @@ namespace LlamaParse
         /// Create Directory<br/>
         /// Create a new directory within the specified project.<br/>
         /// A connector subscription syncs into at most one directory. Creating a second one for the same<br/>
-        /// subscription returns `409` with the existing directory's id in `detail.directory_id`.
+        /// subscription returns `409` with the existing directory's id in `detail.directory_id`. A<br/>
+        /// subscription that is not in the project returns `404`.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
@@ -29,7 +30,8 @@ namespace LlamaParse
         /// Create Directory<br/>
         /// Create a new directory within the specified project.<br/>
         /// A connector subscription syncs into at most one directory. Creating a second one for the same<br/>
-        /// subscription returns `409` with the existing directory's id in `detail.directory_id`.
+        /// subscription returns `409` with the existing directory's id in `detail.directory_id`. A<br/>
+        /// subscription that is not in the project returns `404`.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
@@ -50,7 +52,8 @@ namespace LlamaParse
         /// Create Directory<br/>
         /// Create a new directory within the specified project.<br/>
         /// A connector subscription syncs into at most one directory. Creating a second one for the same<br/>
-        /// subscription returns `409` with the existing directory's id in `detail.directory_id`.
+        /// subscription returns `409` with the existing directory's id in `detail.directory_id`. A<br/>
+        /// subscription that is not in the project returns `404`.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>

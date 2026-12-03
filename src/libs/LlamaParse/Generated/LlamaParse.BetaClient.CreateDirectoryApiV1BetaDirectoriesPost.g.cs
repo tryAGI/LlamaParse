@@ -51,7 +51,8 @@ namespace LlamaParse
         /// Create Directory<br/>
         /// Create a new directory within the specified project.<br/>
         /// A connector subscription syncs into at most one directory. Creating a second one for the same<br/>
-        /// subscription returns `409` with the existing directory's id in `detail.directory_id`.
+        /// subscription returns `409` with the existing directory's id in `detail.directory_id`. A<br/>
+        /// subscription that is not in the project returns `404`.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
@@ -85,7 +86,8 @@ namespace LlamaParse
         /// Create Directory<br/>
         /// Create a new directory within the specified project.<br/>
         /// A connector subscription syncs into at most one directory. Creating a second one for the same<br/>
-        /// subscription returns `409` with the existing directory's id in `detail.directory_id`.
+        /// subscription returns `409` with the existing directory's id in `detail.directory_id`. A<br/>
+        /// subscription that is not in the project returns `404`.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
@@ -384,6 +386,43 @@ namespace LlamaParse
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
+                            // The connector subscription is not in this project. 'detail.directory_id' is null.
+                            if ((int)__response.StatusCode == 404)
+                            {
+                                string? __content_404 = null;
+                                global::System.Exception? __exception_404 = null;
+                                global::LlamaParse.DirectoryConflictResponse? __value_404 = null;
+                                try
+                                {
+                                    if (__effectiveReadResponseAsString)
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LlamaParse.DirectoryConflictResponse.FromJson(__content_404, JsonSerializerContext);
+                                    }
+                                    else
+                                    {
+                                        __content_404 = await __response.Content.ReadAsStringAsync(__effectiveCancellationToken).ConfigureAwait(false);
+
+                                        __value_404 = __content_404 is not { Length: > 0 } ? null : global::LlamaParse.DirectoryConflictResponse.FromJson(__content_404, JsonSerializerContext);
+                                    }
+                                }
+                                catch (global::System.Exception __ex)
+                                {
+                                    __exception_404 = __ex;
+                                }
+
+
+                                throw global::LlamaParse.ApiException<global::LlamaParse.DirectoryConflictResponse>.Create(
+                                    statusCode: __response.StatusCode,
+                                    message: __content_404 is { Length: > 0 } ? __content_404 : __response.ReasonPhrase ?? string.Empty,
+                                    innerException: __exception_404,
+                                    responseBody: __content_404,
+                                    responseObject: __value_404,
+                                    responseHeaders: global::System.Linq.Enumerable.ToDictionary(
+                                        __response.Headers,
+                                        h => h.Key,
+                                        h => h.Value));
+                            }
                             // A directory with this name already exists, or the connector subscription already syncs into a directory. For the latter, 'detail.directory_id' names the existing directory.
                             if ((int)__response.StatusCode == 409)
                             {
@@ -558,7 +597,8 @@ namespace LlamaParse
         /// Create Directory<br/>
         /// Create a new directory within the specified project.<br/>
         /// A connector subscription syncs into at most one directory. Creating a second one for the same<br/>
-        /// subscription returns `409` with the existing directory's id in `detail.directory_id`.
+        /// subscription returns `409` with the existing directory's id in `detail.directory_id`. A<br/>
+        /// subscription that is not in the project returns `404`.
         /// </summary>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
