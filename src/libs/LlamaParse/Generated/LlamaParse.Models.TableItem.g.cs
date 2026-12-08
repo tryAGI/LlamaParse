@@ -68,6 +68,12 @@ namespace LlamaParse
         public global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>? ParseConcerns { get; set; }
 
         /// <summary>
+        /// Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell by address, with its text and background colors
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cell_styles")]
+        public global::System.Collections.Generic.IList<global::LlamaParse.TableCellStyle>? CellStyles { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -104,6 +110,9 @@ namespace LlamaParse
         /// <param name="parseConcerns">
         /// Quality concerns detected during table extraction, indicating the table may have issues
         /// </param>
+        /// <param name="cellStyles">
+        /// Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell by address, with its text and background colors
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -116,7 +125,8 @@ namespace LlamaParse
             global::System.Collections.Generic.IList<global::LlamaParse.BBox>? bbox,
             global::System.Collections.Generic.IList<int>? mergedFromPages,
             int? mergedIntoPage,
-            global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>? parseConcerns)
+            global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>? parseConcerns,
+            global::System.Collections.Generic.IList<global::LlamaParse.TableCellStyle>? cellStyles)
         {
             this.Type = type;
             this.Md = md ?? throw new global::System.ArgumentNullException(nameof(md));
@@ -127,6 +137,7 @@ namespace LlamaParse
             this.MergedFromPages = mergedFromPages;
             this.MergedIntoPage = mergedIntoPage;
             this.ParseConcerns = parseConcerns;
+            this.CellStyles = cellStyles;
         }
 
         /// <summary>

@@ -10,6 +10,7 @@ namespace LlamaParse
         /// </summary>
         /// <param name="organizationId"></param>
         /// <param name="name"></param>
+        /// <param name="externalId"></param>
         /// <param name="pageSize"></param>
         /// <param name="pageToken"></param>
         /// <param name="session"></param>
@@ -19,6 +20,7 @@ namespace LlamaParse
         global::System.Threading.Tasks.Task<global::LlamaParse.ProjectQueryResponse> ListProjectsApiV2ProjectsGetAsync(
             string? organizationId = default,
             string? name = default,
+            string? externalId = default,
             int? pageSize = default,
             string? pageToken = default,
             string? session = default,
@@ -30,6 +32,7 @@ namespace LlamaParse
         /// </summary>
         /// <param name="organizationId"></param>
         /// <param name="name"></param>
+        /// <param name="externalId"></param>
         /// <param name="pageSize"></param>
         /// <param name="pageToken"></param>
         /// <param name="session"></param>
@@ -39,6 +42,7 @@ namespace LlamaParse
         global::System.Threading.Tasks.Task<global::LlamaParse.AutoSDKHttpResponse<global::LlamaParse.ProjectQueryResponse>> ListProjectsApiV2ProjectsGetAsResponseAsync(
             string? organizationId = default,
             string? name = default,
+            string? externalId = default,
             int? pageSize = default,
             string? pageToken = default,
             string? session = default,

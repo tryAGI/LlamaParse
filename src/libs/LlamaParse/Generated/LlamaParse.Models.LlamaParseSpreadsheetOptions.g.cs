@@ -27,6 +27,12 @@ namespace LlamaParse
         public bool? IncludeHiddenSheets { get; set; }
 
         /// <summary>
+        /// Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough and underline are marked in table cells: &amp;lt;b&amp;gt;, &amp;lt;i&amp;gt;, &amp;lt;s&amp;gt;, &amp;lt;u&amp;gt; in HTML tables, which also carry text and background colors as the cell's style, and **, *, ~~, &amp;lt;u&amp;gt; in Markdown tables. Every styled cell is also listed on table items as cell_styles
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("extract_cell_styles")]
+        public bool? ExtractCellStyles { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -44,17 +50,22 @@ namespace LlamaParse
         /// <param name="includeHiddenSheets">
         /// Parse hidden sheets in addition to visible ones. By default, hidden sheets are skipped
         /// </param>
+        /// <param name="extractCellStyles">
+        /// Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough and underline are marked in table cells: &amp;lt;b&amp;gt;, &amp;lt;i&amp;gt;, &amp;lt;s&amp;gt;, &amp;lt;u&amp;gt; in HTML tables, which also carry text and background colors as the cell's style, and **, *, ~~, &amp;lt;u&amp;gt; in Markdown tables. Every styled cell is also listed on table items as cell_styles
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public LlamaParseSpreadsheetOptions(
             bool? detectSubTablesInSheets,
             bool? forceFormulaComputationInSheets,
-            bool? includeHiddenSheets)
+            bool? includeHiddenSheets,
+            bool? extractCellStyles)
         {
             this.DetectSubTablesInSheets = detectSubTablesInSheets;
             this.ForceFormulaComputationInSheets = forceFormulaComputationInSheets;
             this.IncludeHiddenSheets = includeHiddenSheets;
+            this.ExtractCellStyles = extractCellStyles;
         }
 
         /// <summary>

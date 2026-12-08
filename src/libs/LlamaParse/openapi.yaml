@@ -10643,6 +10643,152 @@
         }
       }
     },
+    "/api/v1/split/jobs/{split_job_id}/completion": {
+      "get": {
+        "tags": [
+          "Split"
+        ],
+        "summary": "Get Split Job Completion",
+        "description": "Get a split job once it reaches a status (long-polling).\n\nThe request stays open until the job reaches `condition` or `timeout_seconds` passes, then returns the job as `GET /split/jobs/{split_job_id}` does. `terminal` (the default) waits for completed, failed or cancelled; `processing` returns once the job has started or finished.\n\nThe `X-Wait-Outcome` header says why the request ended: `met` when the job reached the condition, `timeout` when the wait ended before the job got there (send the request again to keep waiting), and `skipped` when the server answered without waiting (pause a second or two before asking again).",
+        "operationId": "get_split_job_completion_api_v1_split_jobs__split_job_id__completion_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "split_job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Split Job Id"
+            }
+          },
+          {
+            "name": "timeout_seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Longest time to hold the request, in seconds. The server may answer sooner.",
+              "title": "Timeout Seconds"
+            },
+            "description": "Longest time to hold the request, in seconds. The server may answer sooner."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "processing",
+                "terminal"
+              ],
+              "type": "string",
+              "description": "How far along the job must be for the request to answer.",
+              "default": "terminal",
+              "title": "Condition"
+            },
+            "description": "How far along the job must be for the request to answer."
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SplitJobResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Wait-Outcome": {
+                "description": "Why the request ended: `met`, `timeout` or `skipped`.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "met",
+                    "timeout",
+                    "skipped"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/split/jobs/{split_job_id}/cancel": {
       "post": {
         "tags": [
@@ -19811,6 +19957,185 @@
         }
       }
     },
+    "/api/v2/parse/{job_id}/completion": {
+      "get": {
+        "tags": [
+          "V2",
+          "Parse"
+        ],
+        "summary": "Get Parse Job Completion",
+        "description": "Retrieve a parse job once it reaches a status (long-polling).\n\nThe request stays open until the job reaches `condition` or `timeout_seconds` passes, then returns the job as `GET /parse/{job_id}` does, `expand` included. `terminal` (the default) waits for COMPLETED, FAILED or CANCELLED; `running` returns once the job has started or finished.\n\nThe `X-Wait-Outcome` header says why the request ended: `met` when the job reached the condition, `timeout` when the wait ended before the job got there (send the request again to keep waiting), and `skipped` when the server answered without waiting (pause a second or two before asking again).",
+        "operationId": "get_parse_job_completion_api_v2_parse__job_id__completion_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "timeout_seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Longest time to hold the request, in seconds. The server may answer sooner.",
+              "title": "Timeout Seconds"
+            },
+            "description": "Longest time to hold the request, in seconds. The server may answer sooner."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "running",
+                "terminal"
+              ],
+              "type": "string",
+              "description": "How far along the job must be for the request to answer.",
+              "default": "terminal",
+              "title": "Condition"
+            },
+            "description": "How far along the job must be for the request to answer."
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Fields to include: text, markdown, items, metadata, forms, job_metadata, usage, text_content_metadata, markdown_content_metadata, items_content_metadata, metadata_content_metadata, forms_content_metadata, raw_words_content_metadata, xlsx_content_metadata, output_pdf_content_metadata, images_content_metadata. Metadata fields include presigned URLs.",
+              "title": "Expand"
+            },
+            "description": "Fields to include: text, markdown, items, metadata, forms, job_metadata, usage, text_content_metadata, markdown_content_metadata, items_content_metadata, metadata_content_metadata, forms_content_metadata, raw_words_content_metadata, xlsx_content_metadata, output_pdf_content_metadata, images_content_metadata. Metadata fields include presigned URLs."
+          },
+          {
+            "name": "image_filenames",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter to specific image filenames (optional). Example: image_0.png,image_1.jpg",
+              "title": "Image Filenames"
+            },
+            "description": "Filter to specific image filenames (optional). Example: image_0.png,image_1.jpg"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParseResultResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Wait-Outcome": {
+                "description": "Why the request ended: `met`, `timeout` or `skipped`.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "met",
+                    "timeout",
+                    "skipped"
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/parse/{job_id}/cancel": {
       "post": {
         "tags": [
@@ -20434,6 +20759,167 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ClassifyV2JobDeleteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/classify/{job_id}/completion": {
+      "get": {
+        "tags": [
+          "V2",
+          "Classify"
+        ],
+        "summary": "Get Classify Job Completion",
+        "description": "Get a classify job once it reaches a status (long-polling).\n\nThe request stays open until the job reaches `condition` or `timeout_seconds` passes, then returns the job as `GET /classify/{job_id}` does, `expand` included. `terminal` (the default) waits for COMPLETED, FAILED or CANCELLED; `running` returns once the job has started or finished.\n\nThe `X-Wait-Outcome` header says why the request ended: `met` when the job reached the condition, `timeout` when the wait ended before the job got there (send the request again to keep waiting), and `skipped` when the server answered without waiting (pause a second or two before asking again).",
+        "operationId": "get_classify_job_completion_api_v2_classify__job_id__completion_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "timeout_seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Longest time to hold the request, in seconds. The server may answer sooner.",
+              "title": "Timeout Seconds"
+            },
+            "description": "Longest time to hold the request, in seconds. The server may answer sooner."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "running",
+                "terminal"
+              ],
+              "type": "string",
+              "description": "How far along the job must be for the request to answer.",
+              "default": "terminal",
+              "title": "Condition"
+            },
+            "description": "How far along the job must be for the request to answer."
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Additional fields to include: usage",
+              "title": "Expand"
+            },
+            "description": "Additional fields to include: usage"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassifyV2JobResponse"
+                }
+              }
+            },
+            "headers": {
+              "X-Wait-Outcome": {
+                "description": "Why the request ended: `met`, `timeout` or `skipped`.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "met",
+                    "timeout",
+                    "skipped"
+                  ]
                 }
               }
             }
@@ -21344,6 +21830,167 @@
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/extract/{job_id}/completion": {
+      "get": {
+        "tags": [
+          "V2",
+          "Extract"
+        ],
+        "summary": "Get Extract Job Completion",
+        "description": "Get an extraction job once it reaches a status (long-polling).\n\nThe request stays open until the job reaches `condition` or `timeout_seconds` passes, then returns the job as `GET /extract/{job_id}` does, `expand` included. `terminal` (the default) waits for COMPLETED, FAILED or CANCELLED; `running` returns once the job has started or finished.\n\nThe `X-Wait-Outcome` header says why the request ended: `met` when the job reached the condition, `timeout` when the wait ended before the job got there (send the request again to keep waiting), and `skipped` when the server answered without waiting (pause a second or two before asking again).",
+        "operationId": "get_extract_job_completion_api_v2_extract__job_id__completion_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "timeout_seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Longest time to hold the request, in seconds. The server may answer sooner.",
+              "title": "Timeout Seconds"
+            },
+            "description": "Longest time to hold the request, in seconds. The server may answer sooner."
+          },
+          {
+            "name": "condition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "running",
+                "terminal"
+              ],
+              "type": "string",
+              "description": "How far along the job must be for the request to answer.",
+              "default": "terminal",
+              "title": "Condition"
+            },
+            "description": "How far along the job must be for the request to answer."
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Additional fields to include: configuration, extract_metadata, usage",
+              "title": "Expand"
+            },
+            "description": "Additional fields to include: configuration, extract_metadata, usage"
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtractV2Job"
+                }
+              }
+            },
+            "headers": {
+              "X-Wait-Outcome": {
+                "description": "Why the request ended: `met`, `timeout` or `skipped`.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "met",
+                    "timeout",
+                    "skipped"
+                  ]
+                }
               }
             }
           },
@@ -22607,6 +23254,22 @@
                 }
               ],
               "title": "Name"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "External Id"
             }
           },
           {
@@ -25230,7 +25893,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-12-01",
+                  "2026-12-07",
                   "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
@@ -25243,7 +25906,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "custom_prompt": {
             "anyOf": [
@@ -40599,10 +41262,10 @@
           "token": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "boolean"
               },
               {
-                "type": "boolean"
+                "type": "string"
               },
               {
                 "type": "null"
@@ -43899,6 +44562,18 @@
             ],
             "title": "Include Hidden Sheets",
             "description": "Parse hidden sheets in addition to visible ones. By default, hidden sheets are skipped"
+          },
+          "extract_cell_styles": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extract Cell Styles",
+            "description": "Keep cell styling from .xlsx, .xlsm and .xls sheets. Bold, italic, strikethrough and underline are marked in table cells: &lt;b&gt;, &lt;i&gt;, &lt;s&gt;, &lt;u&gt; in HTML tables, which also carry text and background colors as the cell's style, and **, *, ~~, &lt;u&gt; in Markdown tables. Every styled cell is also listed on table items as cell_styles"
           }
         },
         "additionalProperties": false,
@@ -46048,7 +46723,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-12-01",
+                  "2026-12-07",
                   "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
@@ -46058,7 +46733,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -46383,7 +47058,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-12-01",
+                  "2026-12-07",
                   "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
@@ -46393,7 +47068,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-01`\n- `agentic`: `2026-12-01`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -46510,6 +47185,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-07",
                 "2026-12-01",
                 "2026-11-30",
                 "2026-11-24",
@@ -46544,6 +47220,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-07",
                 "2026-12-01",
                 "2026-11-30",
                 "2026-11-22",
@@ -49556,6 +50233,18 @@
             "type": "string",
             "title": "Organization Id",
             "description": "The organization the project belongs to."
+          },
+          "external_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "External Id",
+            "description": "Caller-assigned external tenant ID, unique within the organization."
           },
           "is_default": {
             "type": "boolean",
@@ -52665,6 +53354,108 @@
         ],
         "title": "SupportedLLMModelNames"
       },
+      "TableCellStyle": {
+        "properties": {
+          "cell": {
+            "type": "string",
+            "title": "Cell",
+            "description": "Cell address in the sheet, e.g. 'B3'"
+          },
+          "bold": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bold",
+            "description": "Bold text"
+          },
+          "italic": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Italic",
+            "description": "Italic text"
+          },
+          "underline": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Underline",
+            "description": "Underlined text"
+          },
+          "strikethrough": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strikethrough",
+            "description": "Struck-through text"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color",
+            "description": "Text color as lowercase #rrggbb, when not the default black"
+          },
+          "background_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Background Color",
+            "description": "Cell fill color as lowercase #rrggbb, when the cell is filled"
+          },
+          "runs": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TableTextRun"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runs",
+            "description": "A rich-text cell's runs, in order, when parts of its text differ in look"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cell"
+        ],
+        "title": "TableCellStyle",
+        "description": "A styled spreadsheet cell: the facts that differ from Excel's default look."
+      },
       "TableItem": {
         "properties": {
           "type": {
@@ -52769,6 +53560,21 @@
             ],
             "title": "Parse Concerns",
             "description": "Quality concerns detected during table extraction, indicating the table may have issues"
+          },
+          "cell_styles": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/TableCellStyle"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cell Styles",
+            "description": "Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell by address, with its text and background colors"
           }
         },
         "type": "object",
@@ -52779,6 +53585,81 @@
           "csv"
         ],
         "title": "TableItem"
+      },
+      "TableTextRun": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "The run's text"
+          },
+          "bold": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bold",
+            "description": "Bold text"
+          },
+          "italic": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Italic",
+            "description": "Italic text"
+          },
+          "underline": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Underline",
+            "description": "Underlined text"
+          },
+          "strikethrough": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strikethrough",
+            "description": "Struck-through text"
+          },
+          "color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Color",
+            "description": "Text color as lowercase #rrggbb, when not the default black"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "TableTextRun",
+        "description": "One run of a rich-text spreadsheet cell: its text and the font it shows."
       },
       "TextDeltaEvent": {
         "properties": {

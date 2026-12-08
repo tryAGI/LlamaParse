@@ -42,6 +42,12 @@ namespace LlamaParse
         public required string OrganizationId { get; set; }
 
         /// <summary>
+        /// Caller-assigned external tenant ID, unique within the organization.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("external_id")]
+        public string? ExternalId { get; set; }
+
+        /// <summary>
         /// Whether this project is the default project for its organization.<br/>
         /// Default Value: false
         /// </summary>
@@ -72,6 +78,9 @@ namespace LlamaParse
         /// <param name="updatedAt">
         /// Update datetime
         /// </param>
+        /// <param name="externalId">
+        /// Caller-assigned external tenant ID, unique within the organization.
+        /// </param>
         /// <param name="isDefault">
         /// Whether this project is the default project for its organization.<br/>
         /// Default Value: false
@@ -85,6 +94,7 @@ namespace LlamaParse
             string organizationId,
             global::System.DateTime? createdAt,
             global::System.DateTime? updatedAt,
+            string? externalId,
             bool? isDefault)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
@@ -92,6 +102,7 @@ namespace LlamaParse
             this.UpdatedAt = updatedAt;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.OrganizationId = organizationId ?? throw new global::System.ArgumentNullException(nameof(organizationId));
+            this.ExternalId = externalId;
             this.IsDefault = isDefault;
         }
 
