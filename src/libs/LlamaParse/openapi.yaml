@@ -7443,7 +7443,7 @@
           "Parsing"
         ],
         "summary": "Get Parsing Job Details",
-        "description": "Get a parsing job's status, parameters (API keys redacted), telemetry, and session logs.",
+        "description": "Get a parsing job's status, errors, parameters (credentials masked), and session logs.",
         "operationId": "get_parsing_job_details_api_v1_parsing_job__job_id__details_get",
         "security": [
           {
