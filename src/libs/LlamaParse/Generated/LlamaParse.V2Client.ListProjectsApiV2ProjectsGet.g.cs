@@ -29,6 +29,7 @@ namespace LlamaParse
             global::System.Net.Http.HttpClient httpClient,
             ref string? organizationId,
             ref string? name,
+            ref string? externalId,
             int? pageSize,
             ref string? pageToken,
             ref string? session);
@@ -37,6 +38,7 @@ namespace LlamaParse
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
             string? organizationId,
             string? name,
+            string? externalId,
             int? pageSize,
             string? pageToken,
             string? session);
@@ -55,6 +57,7 @@ namespace LlamaParse
         /// </summary>
         /// <param name="organizationId"></param>
         /// <param name="name"></param>
+        /// <param name="externalId"></param>
         /// <param name="pageSize"></param>
         /// <param name="pageToken"></param>
         /// <param name="session"></param>
@@ -64,6 +67,7 @@ namespace LlamaParse
         public async global::System.Threading.Tasks.Task<global::LlamaParse.ProjectQueryResponse> ListProjectsApiV2ProjectsGetAsync(
             string? organizationId = default,
             string? name = default,
+            string? externalId = default,
             int? pageSize = default,
             string? pageToken = default,
             string? session = default,
@@ -73,6 +77,7 @@ namespace LlamaParse
             var __response = await ListProjectsApiV2ProjectsGetAsResponseAsync(
                 organizationId: organizationId,
                 name: name,
+                externalId: externalId,
                 pageSize: pageSize,
                 pageToken: pageToken,
                 session: session,
@@ -88,6 +93,7 @@ namespace LlamaParse
         /// </summary>
         /// <param name="organizationId"></param>
         /// <param name="name"></param>
+        /// <param name="externalId"></param>
         /// <param name="pageSize"></param>
         /// <param name="pageToken"></param>
         /// <param name="session"></param>
@@ -97,6 +103,7 @@ namespace LlamaParse
         public async global::System.Threading.Tasks.Task<global::LlamaParse.AutoSDKHttpResponse<global::LlamaParse.ProjectQueryResponse>> ListProjectsApiV2ProjectsGetAsResponseAsync(
             string? organizationId = default,
             string? name = default,
+            string? externalId = default,
             int? pageSize = default,
             string? pageToken = default,
             string? session = default,
@@ -109,6 +116,7 @@ namespace LlamaParse
                 httpClient: HttpClient,
                 organizationId: ref organizationId,
                 name: ref name,
+                externalId: ref externalId,
                 pageSize: pageSize,
                 pageToken: ref pageToken,
                 session: ref session);
@@ -142,6 +150,7 @@ namespace LlamaParse
                             __pathBuilder
                                 .AddOptionalParameter("organization_id", organizationId)
                                 .AddOptionalParameter("name", name)
+                                .AddOptionalParameter("external_id", externalId)
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddOptionalParameter("page_token", pageToken)
                                 ;
@@ -199,6 +208,7 @@ namespace LlamaParse
                     httpRequestMessage: __httpRequest,
                     organizationId: organizationId,
                     name: name,
+                    externalId: externalId,
                     pageSize: pageSize,
                     pageToken: pageToken,
                     session: session);

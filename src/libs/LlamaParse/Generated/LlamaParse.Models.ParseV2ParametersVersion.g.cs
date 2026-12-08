@@ -15,7 +15,7 @@ namespace LlamaParse
         /// <summary>
         ///
         /// </summary>
-        x20261201,
+        x20261207,
         /// <summary>
         ///
         /// </summary>
@@ -35,7 +35,7 @@ namespace LlamaParse
             return value switch
             {
                 ParseV2ParametersVersion.x20261130 => "2026-11-30",
-                ParseV2ParametersVersion.x20261201 => "2026-12-01",
+                ParseV2ParametersVersion.x20261207 => "2026-12-07",
                 ParseV2ParametersVersion.Latest => "latest",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -48,7 +48,7 @@ namespace LlamaParse
             return value switch
             {
                 "2026-11-30" => ParseV2ParametersVersion.x20261130,
-                "2026-12-01" => ParseV2ParametersVersion.x20261201,
+                "2026-12-07" => ParseV2ParametersVersion.x20261207,
                 "latest" => ParseV2ParametersVersion.Latest,
                 _ => null,
             };
