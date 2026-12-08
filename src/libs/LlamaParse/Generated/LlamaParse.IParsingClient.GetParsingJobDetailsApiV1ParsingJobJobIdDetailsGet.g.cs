@@ -6,7 +6,7 @@ namespace LlamaParse
     {
         /// <summary>
         /// Get Parsing Job Details<br/>
-        /// Get a parsing job's status, parameters (API keys redacted), telemetry, and session logs.
+        /// Get a parsing job's status, errors, parameters (credentials masked), and session logs.
         /// </summary>
         /// <param name="jobId"></param>
         /// <param name="projectId"></param>
@@ -24,7 +24,7 @@ namespace LlamaParse
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get Parsing Job Details<br/>
-        /// Get a parsing job's status, parameters (API keys redacted), telemetry, and session logs.
+        /// Get a parsing job's status, errors, parameters (credentials masked), and session logs.
         /// </summary>
         /// <param name="jobId"></param>
         /// <param name="projectId"></param>
