@@ -74,6 +74,12 @@ namespace LlamaParse
         public global::System.Collections.Generic.IList<global::LlamaParse.TableCellStyle>? CellStyles { get; set; }
 
         /// <summary>
+        /// Agentic Max: a short generated description of the table or of the chart it was transcribed from. Model-written, not printed on the page; absent when not generated
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("description")]
+        public string? Description { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -113,6 +119,9 @@ namespace LlamaParse
         /// <param name="cellStyles">
         /// Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell by address, with its text and background colors
         /// </param>
+        /// <param name="description">
+        /// Agentic Max: a short generated description of the table or of the chart it was transcribed from. Model-written, not printed on the page; absent when not generated
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -126,7 +135,8 @@ namespace LlamaParse
             global::System.Collections.Generic.IList<int>? mergedFromPages,
             int? mergedIntoPage,
             global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>? parseConcerns,
-            global::System.Collections.Generic.IList<global::LlamaParse.TableCellStyle>? cellStyles)
+            global::System.Collections.Generic.IList<global::LlamaParse.TableCellStyle>? cellStyles,
+            string? description)
         {
             this.Type = type;
             this.Md = md ?? throw new global::System.ArgumentNullException(nameof(md));
@@ -138,6 +148,7 @@ namespace LlamaParse
             this.MergedIntoPage = mergedIntoPage;
             this.ParseConcerns = parseConcerns;
             this.CellStyles = cellStyles;
+            this.Description = description;
         }
 
         /// <summary>
