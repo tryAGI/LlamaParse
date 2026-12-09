@@ -42,6 +42,12 @@ namespace LlamaParse
         public string? Language { get; set; }
 
         /// <summary>
+        /// Agentic Max: a short generated description of the Mermaid diagram this code block holds, when no image item surrounds it. Model-written, not printed on the page; absent when not generated
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("description")]
+        public string? Description { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -66,6 +72,9 @@ namespace LlamaParse
         /// <param name="language">
         /// Programming language identifier
         /// </param>
+        /// <param name="description">
+        /// Agentic Max: a short generated description of the Mermaid diagram this code block holds, when no image item surrounds it. Model-written, not printed on the page; absent when not generated
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -74,13 +83,15 @@ namespace LlamaParse
             string value,
             string? type,
             global::System.Collections.Generic.IList<global::LlamaParse.BBox>? bbox,
-            string? language)
+            string? language,
+            string? description)
         {
             this.Type = type;
             this.Md = md ?? throw new global::System.ArgumentNullException(nameof(md));
             this.Bbox = bbox;
             this.Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
             this.Language = language;
+            this.Description = description;
         }
 
         /// <summary>

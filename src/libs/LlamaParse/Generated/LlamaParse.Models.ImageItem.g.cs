@@ -43,6 +43,12 @@ namespace LlamaParse
         public required string Url { get; set; }
 
         /// <summary>
+        /// Agentic Max: a short generated description of the chart or diagram this image holds. Model-written, not printed on the page; absent when not generated
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("description")]
+        public string? Description { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -67,6 +73,9 @@ namespace LlamaParse
         /// <param name="bbox">
         /// List of bounding boxes
         /// </param>
+        /// <param name="description">
+        /// Agentic Max: a short generated description of the chart or diagram this image holds. Model-written, not printed on the page; absent when not generated
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -75,13 +84,15 @@ namespace LlamaParse
             string caption,
             string url,
             string? type,
-            global::System.Collections.Generic.IList<global::LlamaParse.BBox>? bbox)
+            global::System.Collections.Generic.IList<global::LlamaParse.BBox>? bbox,
+            string? description)
         {
             this.Type = type;
             this.Md = md ?? throw new global::System.ArgumentNullException(nameof(md));
             this.Bbox = bbox;
             this.Caption = caption ?? throw new global::System.ArgumentNullException(nameof(caption));
             this.Url = url ?? throw new global::System.ArgumentNullException(nameof(url));
+            this.Description = description;
         }
 
         /// <summary>

@@ -32696,6 +32696,18 @@
             ],
             "title": "Language",
             "description": "Programming language identifier"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Agentic Max: a short generated description of the Mermaid diagram this code block holds, when no image item surrounds it. Model-written, not printed on the page; absent when not generated"
           }
         },
         "type": "object",
@@ -41411,6 +41423,18 @@
             "type": "string",
             "title": "Url",
             "description": "URL to the image"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Agentic Max: a short generated description of the chart or diagram this image holds. Model-written, not printed on the page; absent when not generated"
           }
         },
         "type": "object",
@@ -53575,6 +53599,18 @@
             ],
             "title": "Cell Styles",
             "description": "Spreadsheet tables with input_options.spreadsheet.extract_cell_styles: each styled cell by address, with its text and background colors"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Agentic Max: a short generated description of the table or of the chart it was transcribed from. Model-written, not printed on the page; absent when not generated"
           }
         },
         "type": "object",
