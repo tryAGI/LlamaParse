@@ -5,9 +5,9 @@ namespace LlamaParse
 {
     /// <summary>
     /// Usage recorded against a classify job.<br/>
-    /// Classify bills through the parse job it runs on a file input, so that parse<br/>
-    /// job's credits are the whole total. A job run on a parse job you created bills<br/>
-    /// nothing of its own: ``parse_credits`` is null and ``credits`` is 0.
+    /// A job on a file input totals the classification and the parse job Classify<br/>
+    /// ran; ``credits`` stays null until both are recorded. A job run on a parse job<br/>
+    /// you created bills only the classification: ``parse_credits`` is null.
     /// </summary>
     public sealed partial class ClassifyUsage
     {
@@ -16,6 +16,12 @@ namespace LlamaParse
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("credits")]
         public double? Credits { get; set; }
+
+        /// <summary>
+        /// Credits billed for the classification itself. 0 when not charged; null until recorded.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("classify_credits")]
+        public double? ClassifyCredits { get; set; }
 
         /// <summary>
         /// Credits billed against the parse job Classify ran on the input file
@@ -35,6 +41,9 @@ namespace LlamaParse
         /// <param name="credits">
         /// Total credits billed against this job. Null until billing has recorded it.
         /// </param>
+        /// <param name="classifyCredits">
+        /// Credits billed for the classification itself. 0 when not charged; null until recorded.
+        /// </param>
         /// <param name="parseCredits">
         /// Credits billed against the parse job Classify ran on the input file
         /// </param>
@@ -43,9 +52,11 @@ namespace LlamaParse
 #endif
         public ClassifyUsage(
             double? credits,
+            double? classifyCredits,
             double? parseCredits)
         {
             this.Credits = credits;
+            this.ClassifyCredits = classifyCredits;
             this.ParseCredits = parseCredits;
         }
 
