@@ -43447,6 +43447,21 @@
             "title": "Error Message",
             "description": "Error details when status is FAILED"
           },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code",
+            "description": "Machine-readable failure reason when status is FAILED; null if it has no code",
+            "examples": [
+              "PDF_IS_PROTECTED"
+            ]
+          },
           "name": {
             "anyOf": [
               {

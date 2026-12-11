@@ -55,6 +55,12 @@ namespace LlamaParse
         public string? ErrorMessage { get; set; }
 
         /// <summary>
+        /// Machine-readable failure reason when status is FAILED; null if it has no code
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("error_code")]
+        public string? ErrorCode { get; set; }
+
+        /// <summary>
         /// Optional display name for this parse job
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("name")]
@@ -102,6 +108,9 @@ namespace LlamaParse
         /// <param name="errorMessage">
         /// Error details when status is FAILED
         /// </param>
+        /// <param name="errorCode">
+        /// Machine-readable failure reason when status is FAILED; null if it has no code
+        /// </param>
         /// <param name="name">
         /// Optional display name for this parse job
         /// </param>
@@ -122,6 +131,7 @@ namespace LlamaParse
             global::System.DateTime? createdAt,
             global::System.DateTime? updatedAt,
             string? errorMessage,
+            string? errorCode,
             string? name,
             string? tier,
             global::LlamaParse.JobUsage? usage)
@@ -133,6 +143,7 @@ namespace LlamaParse
             this.ProjectId = projectId ?? throw new global::System.ArgumentNullException(nameof(projectId));
             this.Status = status;
             this.ErrorMessage = errorMessage;
+            this.ErrorCode = errorCode;
             this.Name = name;
             this.Tier = tier;
             this.Usage = usage;
