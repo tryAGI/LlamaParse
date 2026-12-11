@@ -23,7 +23,7 @@ namespace LlamaParse
         /// - `fast`: `2026-11-30`<br/>
         /// - `cost_effective`: `2026-12-07`<br/>
         /// - `agentic`: `2026-12-07`<br/>
-        /// - `agentic_plus`: `2026-11-30`<br/>
+        /// - `agentic_plus`: `2026-12-12`<br/>
         /// Full list: `GET /api/v2/parse/versions`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("version")]
@@ -120,7 +120,7 @@ namespace LlamaParse
         /// - `fast`: `2026-11-30`<br/>
         /// - `cost_effective`: `2026-12-07`<br/>
         /// - `agentic`: `2026-12-07`<br/>
-        /// - `agentic_plus`: `2026-11-30`<br/>
+        /// - `agentic_plus`: `2026-12-12`<br/>
         /// Full list: `GET /api/v2/parse/versions`.
         /// </param>
         /// <param name="customPrompt">

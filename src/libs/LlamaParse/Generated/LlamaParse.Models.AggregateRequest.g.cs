@@ -27,7 +27,7 @@ namespace LlamaParse
         public global::System.Collections.Generic.Dictionary<string, global::LlamaParse.FilterOperation>? Filter { get; set; }
 
         /// <summary>
-        /// A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name desc' to specify descending order.
+        /// Comma-separated group_by fields to sort groups by; append ' desc' for descending.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("order_by")]
         public string? OrderBy { get; set; }
@@ -95,7 +95,7 @@ namespace LlamaParse
         /// A filter object or expression that filters resources listed in the response.
         /// </param>
         /// <param name="orderBy">
-        /// A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name desc' to specify descending order.
+        /// Comma-separated group_by fields to sort groups by; append ' desc' for descending.
         /// </param>
         /// <param name="collection">
         /// The logical agent data collection to aggregate data for<br/>

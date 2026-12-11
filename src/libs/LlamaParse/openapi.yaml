@@ -8760,6 +8760,7 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "default": 0,
               "title": "Skip"
             }
@@ -8783,7 +8784,7 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "$ref": "#/components/schemas/ExtractState"
                 },
                 {
                   "type": "null"
@@ -8801,7 +8802,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "format": "uuid"
                 },
                 {
                   "type": "null"
@@ -16838,7 +16840,7 @@
             }
           },
           "400": {
-            "description": "A masked credential (**********) could not be matched to a saved value. Re-enter the fields named in the error. Changing a webhook URL or copying a webhook can cause this, as can deleting look-alike webhooks from a save that leaves out their id. A vendor API key also has to be re-entered after a change to the model's vendor, parse mode, tier, version or auto mode."
+            "description": "Invalid configuration parameters, such as an invalid Extract data_schema. Also returned when a masked credential (**********) could not be matched to a saved value: re-enter the fields named in the error. Changing a webhook URL or copying a webhook can cause this, as can deleting look-alike webhooks from a save that leaves out their id. A vendor API key also has to be re-entered after a change to the model's vendor, parse mode, tier, version or auto mode."
           },
           "409": {
             "description": "The configuration changed after it was read, and the save sent masked credentials back. Reload it and save again."
@@ -17238,7 +17240,7 @@
             }
           },
           "400": {
-            "description": "A masked credential (**********) could not be matched to a saved value. Re-enter the fields named in the error. Changing a webhook URL or copying a webhook can cause this, as can deleting look-alike webhooks from a save that leaves out their id. A vendor API key also has to be re-entered after a change to the model's vendor, parse mode, tier, version or auto mode."
+            "description": "Invalid configuration parameters, such as an invalid Extract data_schema. Also returned when a masked credential (**********) could not be matched to a saved value: re-enter the fields named in the error. Changing a webhook URL or copying a webhook can cause this, as can deleting look-alike webhooks from a save that leaves out their id. A vendor API key also has to be re-entered after a change to the model's vendor, parse mode, tier, version or auto mode."
           },
           "409": {
             "description": "Another configuration of this product already has the new name, or the configuration changed after it was read. Choose another name, or reload it and save again."
@@ -24321,7 +24323,7 @@
               }
             ],
             "title": "Order By",
-            "description": "A comma-separated list of fields to order by, sorted in ascending order. Use 'field_name desc' to specify descending order."
+            "description": "Comma-separated group_by fields to sort groups by; append ' desc' for descending."
           },
           "deployment_name": {
             "type": "string",
@@ -25123,6 +25125,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
+                  "2026-12-12",
                   "2026-12-07",
                   "2026-11-30"
                 ],
@@ -25136,7 +25139,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-12`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "custom_prompt": {
             "anyOf": [
@@ -43450,6 +43453,46 @@
           "error_code": {
             "anyOf": [
               {
+                "type": "string",
+                "enum": [
+                  "UNSUPPORTED_FILE_TYPE",
+                  "PDF_IS_PROTECTED",
+                  "PDF_IS_BROKEN",
+                  "OFFICE_FILE_IS_BROKEN",
+                  "SPREADSHEET_PROCESSING_ERROR",
+                  "FILE_IS_CORRUPT",
+                  "UNSUPPORTED_IMAGE_FORMAT",
+                  "FILE_IS_EMPTY",
+                  "DOCUMENT_CONVERSION_ERROR",
+                  "DOCUMENT_CONVERSION_TIMEOUT",
+                  "NO_DATA_FOUND_IN_FILE",
+                  "INVALID_PAGE_RANGE",
+                  "INPUT_FILE_NOT_FOUND",
+                  "DOCUMENT_TOO_LARGE",
+                  "PROCESSING_SIZE_LIMIT_EXCEEDED",
+                  "PAGE_FAILURE_TOLERANCE_EXCEEDED",
+                  "TIMEOUT",
+                  "JOB_EXPIRE",
+                  "CONTENT_POLICY_REFUSAL",
+                  "WORKER_CRASH",
+                  "INVALID_TIER_VERSION_COMBINATION",
+                  "AUTO_MODE_AND_COST_OPTIMIZER_CONFLICT",
+                  "URL_BAD_REQUEST",
+                  "URL_NOT_FOUND",
+                  "URL_GONE",
+                  "URL_ACCESS_FORBIDDEN",
+                  "URL_REQUIRES_AUTH",
+                  "URL_CLIENT_ERROR",
+                  "URL_TLS_ERROR",
+                  "URL_FETCH_TIMEOUT",
+                  "URL_DNS_ERROR",
+                  "URL_CONNECTION_ERROR",
+                  "URL_SERVER_ERROR",
+                  "URL_RATE_LIMITED",
+                  "INTERNAL_ERROR"
+                ]
+              },
+              {
                 "type": "string"
               },
               {
@@ -43628,6 +43671,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
+                  "2026-12-12",
                   "2026-12-07",
                   "2026-11-30"
                 ],
@@ -43638,7 +43682,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-12`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -43963,6 +44007,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
+                  "2026-12-12",
                   "2026-12-07",
                   "2026-11-30"
                 ],
@@ -43973,7 +44018,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-11-30`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-12`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -44194,6 +44239,8 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-12",
+                "2026-12-11",
                 "2026-11-30",
                 "2026-11-27",
                 "2026-11-26",
@@ -46544,7 +46591,8 @@
               }
             ],
             "title": "Status",
-            "description": "Status of the pipeline deployment."
+            "description": "Ignored; the server sets the pipeline's status.",
+            "deprecated": true
           },
           "metadata_config": {
             "anyOf": [
