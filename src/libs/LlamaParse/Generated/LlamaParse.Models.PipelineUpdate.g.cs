@@ -61,9 +61,10 @@ namespace LlamaParse
         public global::LlamaParse.LlamaParseParameters? LlamaParseParameters { get; set; }
 
         /// <summary>
-        /// Status of the pipeline deployment.
+        /// Ignored; the server sets the pipeline's status.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("status")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? Status { get; set; }
 
         /// <summary>
@@ -112,9 +113,6 @@ namespace LlamaParse
         /// <param name="presetRetrievalParameters">
         /// Preset retrieval parameters for the pipeline.
         /// </param>
-        /// <param name="status">
-        /// Status of the pipeline deployment.
-        /// </param>
         /// <param name="metadataConfig">
         /// Metadata configuration for the pipeline.
         /// </param>
@@ -133,7 +131,6 @@ namespace LlamaParse
             global::System.Guid? embeddingModelConfigId,
             global::LlamaParse.DataSinkCreate? dataSink,
             global::LlamaParse.PresetRetrievalParams? presetRetrievalParameters,
-            string? status,
             global::LlamaParse.PipelineMetadataConfig? metadataConfig,
             string? name,
             global::System.Guid? managedPipelineId)
@@ -145,7 +142,6 @@ namespace LlamaParse
             this.EmbeddingModelConfigId = embeddingModelConfigId;
             this.DataSink = dataSink;
             this.PresetRetrievalParameters = presetRetrievalParameters;
-            this.Status = status;
             this.MetadataConfig = metadataConfig;
             this.Name = name;
             this.ManagedPipelineId = managedPipelineId;

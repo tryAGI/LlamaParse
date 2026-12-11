@@ -30,8 +30,8 @@ namespace LlamaParse
             ref global::System.Guid extractionAgentId,
             ref int? skip,
             ref int? limit,
-            ref string? status,
-            ref string? runId,
+            ref global::LlamaParse.ExtractState? status,
+            global::System.Guid? runId,
             global::System.Guid? projectId,
             ref string? session);
         partial void PrepareListExtractRunsApiV1ExtractionRunsGetRequest(
@@ -40,8 +40,8 @@ namespace LlamaParse
             global::System.Guid extractionAgentId,
             int? skip,
             int? limit,
-            string? status,
-            string? runId,
+            global::LlamaParse.ExtractState? status,
+            global::System.Guid? runId,
             global::System.Guid? projectId,
             string? session);
         partial void ProcessListExtractRunsApiV1ExtractionRunsGetResponse(
@@ -78,8 +78,8 @@ namespace LlamaParse
             global::System.Guid extractionAgentId,
             int? skip = default,
             int? limit = default,
-            string? status = default,
-            string? runId = default,
+            global::LlamaParse.ExtractState? status = default,
+            global::System.Guid? runId = default,
             global::System.Guid? projectId = default,
             string? session = default,
             global::LlamaParse.AutoSDKRequestOptions? requestOptions = default,
@@ -124,8 +124,8 @@ namespace LlamaParse
             global::System.Guid extractionAgentId,
             int? skip = default,
             int? limit = default,
-            string? status = default,
-            string? runId = default,
+            global::LlamaParse.ExtractState? status = default,
+            global::System.Guid? runId = default,
             global::System.Guid? projectId = default,
             string? session = default,
             global::LlamaParse.AutoSDKRequestOptions? requestOptions = default,
@@ -139,7 +139,7 @@ namespace LlamaParse
                 skip: ref skip,
                 limit: ref limit,
                 status: ref status,
-                runId: ref runId,
+                runId: runId,
                 projectId: projectId,
                 session: ref session);
 
@@ -173,8 +173,8 @@ namespace LlamaParse
                                 .AddRequiredParameter("extraction_agent_id", extractionAgentId.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."))
                                 .AddOptionalParameter("skip", skip?.ToString())
                                 .AddOptionalParameter("limit", limit?.ToString())
-                                .AddOptionalParameter("status", status)
-                                .AddOptionalParameter("run_id", runId)
+                                .AddOptionalParameter("status", status?.ToValueString())
+                                .AddOptionalParameter("run_id", runId?.ToString())
                                 .AddOptionalParameter("project_id", projectId?.ToString())
                                 ;
                             var __path = __pathBuilder.ToString();

@@ -58,7 +58,8 @@ namespace LlamaParse
         /// Machine-readable failure reason when status is FAILED; null if it has no code
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("error_code")]
-        public string? ErrorCode { get; set; }
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LlamaParse.JsonConverters.AnyOfJsonConverter<global::LlamaParse.ParseJobResponseErrorCode?, string>))]
+        public global::LlamaParse.AnyOf<global::LlamaParse.ParseJobResponseErrorCode?, string>? ErrorCode { get; set; }
 
         /// <summary>
         /// Optional display name for this parse job
@@ -131,7 +132,7 @@ namespace LlamaParse
             global::System.DateTime? createdAt,
             global::System.DateTime? updatedAt,
             string? errorMessage,
-            string? errorCode,
+            global::LlamaParse.AnyOf<global::LlamaParse.ParseJobResponseErrorCode?, string>? errorCode,
             string? name,
             string? tier,
             global::LlamaParse.JobUsage? usage)
