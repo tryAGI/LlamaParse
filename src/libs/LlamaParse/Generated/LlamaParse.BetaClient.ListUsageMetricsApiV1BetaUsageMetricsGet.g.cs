@@ -32,6 +32,7 @@ namespace LlamaParse
             ref bool? includeTotal,
             ref global::System.Guid organizationId,
             global::System.Guid? projectId,
+            global::System.Collections.Generic.IList<global::System.Guid>? projectIds,
             ref string? userId,
             global::System.Collections.Generic.IList<string>? eventTypes,
             global::System.Collections.Generic.IList<string>? days,
@@ -49,6 +50,7 @@ namespace LlamaParse
             bool? includeTotal,
             global::System.Guid organizationId,
             global::System.Guid? projectId,
+            global::System.Collections.Generic.IList<global::System.Guid>? projectIds,
             string? userId,
             global::System.Collections.Generic.IList<string>? eventTypes,
             global::System.Collections.Generic.IList<string>? days,
@@ -85,6 +87,9 @@ namespace LlamaParse
         /// <param name="projectId">
         /// Filter by project ID
         /// </param>
+        /// <param name="projectIds">
+        /// Filter by specific project IDs. Maximum 100.
+        /// </param>
         /// <param name="userId">
         /// Filter by user ID
         /// </param>
@@ -119,6 +124,7 @@ namespace LlamaParse
             string? pageToken = default,
             bool? includeTotal = default,
             global::System.Guid? projectId = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? projectIds = default,
             string? userId = default,
             global::System.Collections.Generic.IList<string>? eventTypes = default,
             global::System.Collections.Generic.IList<string>? days = default,
@@ -137,6 +143,7 @@ namespace LlamaParse
                 pageToken: pageToken,
                 includeTotal: includeTotal,
                 projectId: projectId,
+                projectIds: projectIds,
                 userId: userId,
                 eventTypes: eventTypes,
                 days: days,
@@ -169,6 +176,9 @@ namespace LlamaParse
         /// <param name="organizationId"></param>
         /// <param name="projectId">
         /// Filter by project ID
+        /// </param>
+        /// <param name="projectIds">
+        /// Filter by specific project IDs. Maximum 100.
         /// </param>
         /// <param name="userId">
         /// Filter by user ID
@@ -204,6 +214,7 @@ namespace LlamaParse
             string? pageToken = default,
             bool? includeTotal = default,
             global::System.Guid? projectId = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? projectIds = default,
             string? userId = default,
             global::System.Collections.Generic.IList<string>? eventTypes = default,
             global::System.Collections.Generic.IList<string>? days = default,
@@ -225,6 +236,7 @@ namespace LlamaParse
                 includeTotal: ref includeTotal,
                 organizationId: ref organizationId,
                 projectId: projectId,
+                projectIds: projectIds,
                 userId: ref userId,
                 eventTypes: eventTypes,
                 days: days,
@@ -267,6 +279,7 @@ namespace LlamaParse
                                 .AddOptionalParameter("include_total", includeTotal?.ToString().ToLowerInvariant())
                                 .AddRequiredParameter("organization_id", organizationId.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."))
                                 .AddOptionalParameter("project_id", projectId?.ToString())
+                                .AddOptionalParameter("project_ids", projectIds, selector: static x => x.ToString() ?? throw new global::System.InvalidOperationException("A required query parameter returned null from ToString()."), delimiter: ",", explode: true)
                                 .AddOptionalParameter("user_id", userId)
                                 .AddOptionalParameter("event_types", eventTypes, delimiter: ",", explode: true)
                                 .AddOptionalParameter("days", days, delimiter: ",", explode: true)
@@ -333,6 +346,7 @@ namespace LlamaParse
                     includeTotal: includeTotal,
                     organizationId: organizationId,
                     projectId: projectId,
+                    projectIds: projectIds,
                     userId: userId,
                     eventTypes: eventTypes,
                     days: days,

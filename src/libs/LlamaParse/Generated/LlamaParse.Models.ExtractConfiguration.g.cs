@@ -27,7 +27,7 @@ namespace LlamaParse
         public string? Effort { get; set; }
 
         /// <summary>
-        /// Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (35 credits/page)<br/>
+        /// Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (10 credits/page)<br/>
         /// Default Value: cost_effective
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("tier")]
@@ -56,7 +56,7 @@ namespace LlamaParse
         public required object DataSchema { get; set; }
 
         /// <summary>
-        /// Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity of extraction: per_doc returns one object per document, per_page returns one object per page, per_table_row returns one object per table row. Agentic Plus supports per_doc only.<br/>
+        /// Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.<br/>
         /// Default Value: per_doc
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("extraction_target")]
@@ -137,7 +137,7 @@ namespace LlamaParse
         /// Use 'max' for additional processing effort on agentic_plus. Priced by the processing each document needs, with the page price as the minimum. Omit or set to null for the tier's default behavior.
         /// </param>
         /// <param name="tier">
-        /// Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (35 credits/page)<br/>
+        /// Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (10 credits/page)<br/>
         /// Default Value: cost_effective
         /// </param>
         /// <param name="version">
@@ -149,7 +149,7 @@ namespace LlamaParse
         /// Default Value: false
         /// </param>
         /// <param name="extractionTarget">
-        /// Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity of extraction: per_doc returns one object per document, per_page returns one object per page, per_table_row returns one object per table row. Agentic Plus supports per_doc only.<br/>
+        /// Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.<br/>
         /// Default Value: per_doc
         /// </param>
         /// <param name="systemPrompt">
