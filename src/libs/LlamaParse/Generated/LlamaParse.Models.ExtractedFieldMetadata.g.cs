@@ -15,13 +15,13 @@ namespace LlamaParse
         public object? DocumentMetadata { get; set; }
 
         /// <summary>
-        /// Per-page metadata when extraction_target is per_page
+        /// Deprecated. Per-page metadata when extraction_target is per_page.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("page_metadata")]
         public global::System.Collections.Generic.IList<object>? PageMetadata { get; set; }
 
         /// <summary>
-        /// Per-row metadata when extraction_target is per_table_row
+        /// Deprecated. Per-row metadata when extraction_target is per_table_row.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("row_metadata")]
         public global::System.Collections.Generic.IList<object>? RowMetadata { get; set; }
@@ -39,10 +39,10 @@ namespace LlamaParse
         /// Per-field metadata keyed by field name from your schema. Scalar fields (e.g. `vendor`) map to a FieldMetadataEntry with citation and confidence. Array fields (e.g. `items`) map to a list where each element contains per-sub-field FieldMetadataEntry objects, indexed by array position. Nested objects contain sub-field entries recursively.
         /// </param>
         /// <param name="pageMetadata">
-        /// Per-page metadata when extraction_target is per_page
+        /// Deprecated. Per-page metadata when extraction_target is per_page.
         /// </param>
         /// <param name="rowMetadata">
-        /// Per-row metadata when extraction_target is per_table_row
+        /// Deprecated. Per-row metadata when extraction_target is per_table_row.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

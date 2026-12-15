@@ -60,7 +60,7 @@ namespace LlamaParse
         public string? ErrorMessage { get; set; }
 
         /// <summary>
-        /// Extracted data conforming to the data_schema. Returns a single object for per_doc, or an array for per_page / per_table_row.
+        /// Extracted data conforming to the data_schema. Returns a single object by default, or an array for deprecated per_page / per_table_row targets.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("extract_result")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LlamaParse.JsonConverters.AnyOfJsonConverter<object, global::System.Collections.Generic.IList<object>>))]
@@ -140,7 +140,7 @@ namespace LlamaParse
         /// Error details when status is FAILED
         /// </param>
         /// <param name="extractResult">
-        /// Extracted data conforming to the data_schema. Returns a single object for per_doc, or an array for per_page / per_table_row.
+        /// Extracted data conforming to the data_schema. Returns a single object by default, or an array for deprecated per_page / per_table_row targets.
         /// </param>
         /// <param name="extractMetadata">
         /// Extraction metadata including per-field info

@@ -22,6 +22,9 @@ namespace LlamaParse
         /// <param name="projectId">
         /// Filter by project ID
         /// </param>
+        /// <param name="projectIds">
+        /// Filter by specific project IDs. Maximum 100.
+        /// </param>
         /// <param name="userId">
         /// Filter by user ID
         /// </param>
@@ -56,6 +59,7 @@ namespace LlamaParse
             string? pageToken = default,
             bool? includeTotal = default,
             global::System.Guid? projectId = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? projectIds = default,
             string? userId = default,
             global::System.Collections.Generic.IList<string>? eventTypes = default,
             global::System.Collections.Generic.IList<string>? days = default,
@@ -84,6 +88,9 @@ namespace LlamaParse
         /// <param name="organizationId"></param>
         /// <param name="projectId">
         /// Filter by project ID
+        /// </param>
+        /// <param name="projectIds">
+        /// Filter by specific project IDs. Maximum 100.
         /// </param>
         /// <param name="userId">
         /// Filter by user ID
@@ -119,6 +126,7 @@ namespace LlamaParse
             string? pageToken = default,
             bool? includeTotal = default,
             global::System.Guid? projectId = default,
+            global::System.Collections.Generic.IList<global::System.Guid>? projectIds = default,
             string? userId = default,
             global::System.Collections.Generic.IList<string>? eventTypes = default,
             global::System.Collections.Generic.IList<string>? days = default,

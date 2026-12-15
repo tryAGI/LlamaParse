@@ -17,7 +17,7 @@ namespace LlamaParse
         public global::LlamaParse.ExtractConfigPriority? Priority { get; set; }
 
         /// <summary>
-        /// The extraction target specified.<br/>
+        /// Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE or PER_TABLE_ROW.<br/>
         /// Default Value: PER_DOC
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("extraction_target")]
@@ -134,7 +134,7 @@ namespace LlamaParse
         /// The priority for the request. This field may be ignored or overwritten depending on the organization tier.
         /// </param>
         /// <param name="extractionTarget">
-        /// The extraction target specified.<br/>
+        /// Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE or PER_TABLE_ROW.<br/>
         /// Default Value: PER_DOC
         /// </param>
         /// <param name="extractionMode">

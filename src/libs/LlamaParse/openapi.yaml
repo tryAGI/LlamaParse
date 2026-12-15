@@ -12599,6 +12599,29 @@
             "description": "Filter by project ID"
           },
           {
+            "name": "project_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by specific project IDs. Maximum 100.",
+              "title": "Project Ids"
+            },
+            "description": "Filter by specific project IDs. Maximum 100."
+          },
+          {
             "name": "user_id",
             "in": "query",
             "required": false,
@@ -12882,6 +12905,29 @@
               "title": "Project Id"
             },
             "description": "Filter by project ID"
+          },
+          {
+            "name": "project_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by specific project IDs. Maximum 100.",
+              "title": "Project Ids"
+            },
+            "description": "Filter by specific project IDs. Maximum 100."
           },
           {
             "name": "user_id",
@@ -25125,7 +25171,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-12-12",
+                  "2026-12-14",
                   "2026-12-07",
                   "2026-11-30"
                 ],
@@ -25139,7 +25185,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-12`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "custom_prompt": {
             "anyOf": [
@@ -32105,7 +32151,7 @@
           },
           "extraction_target": {
             "$ref": "#/components/schemas/ExtractTarget",
-            "description": "The extraction target specified.",
+            "description": "Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE or PER_TABLE_ROW.",
             "default": "PER_DOC"
           },
           "extraction_mode": {
@@ -32288,7 +32334,7 @@
               "turbo"
             ],
             "title": "Tier",
-            "description": "Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (35 credits/page)",
+            "description": "Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (10 credits/page)",
             "default": "cost_effective",
             "examples": [
               "cost_effective",
@@ -32356,13 +32402,8 @@
               "per_table_row"
             ],
             "title": "Extraction Target",
-            "description": "Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity of extraction: per_doc returns one object per document, per_page returns one object per page, per_table_row returns one object per table row. Agentic Plus supports per_doc only.",
-            "default": "per_doc",
-            "examples": [
-              "per_doc",
-              "per_page",
-              "per_table_row"
-            ]
+            "description": "Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.",
+            "default": "per_doc"
           },
           "system_prompt": {
             "anyOf": [
@@ -34480,7 +34521,7 @@
               }
             ],
             "title": "Extract Result",
-            "description": "Extracted data conforming to the data_schema. Returns a single object for per_doc, or an array for per_page / per_table_row."
+            "description": "Extracted data conforming to the data_schema. Returns a single object by default, or an array for deprecated per_page / per_table_row targets."
           },
           "extract_metadata": {
             "anyOf": [
@@ -34784,7 +34825,7 @@
               "turbo"
             ],
             "title": "Tier",
-            "description": "Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (35 credits/page)",
+            "description": "Extract tier: cost_effective (5 credits/page), agentic (15 credits/page), agentic_plus (50 credits/page), or turbo (10 credits/page)",
             "default": "cost_effective",
             "examples": [
               "cost_effective",
@@ -34852,13 +34893,8 @@
               "per_table_row"
             ],
             "title": "Extraction Target",
-            "description": "Deprecated. Applies only to Agentic and Cost Effective versions 2.0 or earlier. Granularity of extraction: per_doc returns one object per document, per_page returns one object per page, per_table_row returns one object per table row. Agentic Plus supports per_doc only.",
-            "default": "per_doc",
-            "examples": [
-              "per_doc",
-              "per_page",
-              "per_table_row"
-            ]
+            "description": "Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.",
+            "default": "per_doc"
           },
           "system_prompt": {
             "anyOf": [
@@ -35344,7 +35380,7 @@
               }
             ],
             "title": "Page Metadata",
-            "description": "Per-page metadata when extraction_target is per_page"
+            "description": "Deprecated. Per-page metadata when extraction_target is per_page."
           },
           "row_metadata": {
             "anyOf": [
@@ -35386,7 +35422,7 @@
               }
             ],
             "title": "Row Metadata",
-            "description": "Per-row metadata when extraction_target is per_table_row"
+            "description": "Deprecated. Per-row metadata when extraction_target is per_table_row."
           }
         },
         "type": "object",
@@ -43671,7 +43707,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-12-12",
+                  "2026-12-14",
                   "2026-12-07",
                   "2026-11-30"
                 ],
@@ -43682,7 +43718,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-12`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -44007,7 +44043,7 @@
                 "type": "string",
                 "enum": [
                   "latest",
-                  "2026-12-12",
+                  "2026-12-14",
                   "2026-12-07",
                   "2026-11-30"
                 ],
@@ -44018,7 +44054,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-12`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -44239,6 +44275,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-14",
                 "2026-12-12",
                 "2026-12-11",
                 "2026-11-30",
