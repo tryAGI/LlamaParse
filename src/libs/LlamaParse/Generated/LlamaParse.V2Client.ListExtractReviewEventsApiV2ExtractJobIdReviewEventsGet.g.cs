@@ -30,6 +30,7 @@ namespace LlamaParse
             ref string jobId,
             ref int? pageSize,
             ref string? pageToken,
+            ref bool? includeFailedRules,
             global::System.Guid? projectId,
             global::System.Guid? organizationId,
             ref string? session);
@@ -39,6 +40,7 @@ namespace LlamaParse
             string jobId,
             int? pageSize,
             string? pageToken,
+            bool? includeFailedRules,
             global::System.Guid? projectId,
             global::System.Guid? organizationId,
             string? session);
@@ -64,6 +66,10 @@ namespace LlamaParse
         /// <param name="pageToken">
         /// Token from the previous page.
         /// </param>
+        /// <param name="includeFailedRules">
+        /// Return the failed validation rules each approval recorded.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
         /// <param name="session"></param>
@@ -74,6 +80,7 @@ namespace LlamaParse
             string jobId,
             int? pageSize = default,
             string? pageToken = default,
+            bool? includeFailedRules = default,
             global::System.Guid? projectId = default,
             global::System.Guid? organizationId = default,
             string? session = default,
@@ -84,6 +91,7 @@ namespace LlamaParse
                 jobId: jobId,
                 pageSize: pageSize,
                 pageToken: pageToken,
+                includeFailedRules: includeFailedRules,
                 projectId: projectId,
                 organizationId: organizationId,
                 session: session,
@@ -106,6 +114,10 @@ namespace LlamaParse
         /// <param name="pageToken">
         /// Token from the previous page.
         /// </param>
+        /// <param name="includeFailedRules">
+        /// Return the failed validation rules each approval recorded.<br/>
+        /// Default Value: false
+        /// </param>
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
         /// <param name="session"></param>
@@ -116,6 +128,7 @@ namespace LlamaParse
             string jobId,
             int? pageSize = default,
             string? pageToken = default,
+            bool? includeFailedRules = default,
             global::System.Guid? projectId = default,
             global::System.Guid? organizationId = default,
             string? session = default,
@@ -129,6 +142,7 @@ namespace LlamaParse
                 jobId: ref jobId,
                 pageSize: ref pageSize,
                 pageToken: ref pageToken,
+                includeFailedRules: ref includeFailedRules,
                 projectId: projectId,
                 organizationId: organizationId,
                 session: ref session);
@@ -162,6 +176,7 @@ namespace LlamaParse
                             __pathBuilder
                                 .AddOptionalParameter("page_size", pageSize?.ToString())
                                 .AddOptionalParameter("page_token", pageToken)
+                                .AddOptionalParameter("include_failed_rules", includeFailedRules?.ToString().ToLowerInvariant())
                                 .AddOptionalParameter("project_id", projectId?.ToString())
                                 .AddOptionalParameter("organization_id", organizationId?.ToString())
                                 ;
@@ -220,6 +235,7 @@ namespace LlamaParse
                     jobId: jobId,
                     pageSize: pageSize,
                     pageToken: pageToken,
+                    includeFailedRules: includeFailedRules,
                     projectId: projectId,
                     organizationId: organizationId,
                     session: session);

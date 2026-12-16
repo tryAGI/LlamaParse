@@ -270,6 +270,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractResultset))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::System.Collections.Generic.IList<object>>), TypeInfoPropertyName = "AnyOfObjectIListObject2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractReviewApproveRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractReviewApprovedDetail))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractReviewCreateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractReviewCreatedDetail))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractReviewCreatedDetailOrigin), TypeInfoPropertyName = "ExtractReviewCreatedDetailOrigin2")]
@@ -317,6 +318,9 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractV2SchemaGenerateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractV2SchemaValidateRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractV2SchemaValidateResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ExtractValidationResult))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ValidationRuleResult>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationRuleResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FailedFormsPage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FailedMarkdownPage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FailedStructuredPage))]
@@ -433,12 +437,32 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::LlamaParse.FormTextGrounding>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.GroundedLine>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GroundedLine))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FormatRuleTemplate))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FormatRuleTemplateNamedFormat), TypeInfoPropertyName = "FormatRuleTemplateNamedFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FormsResult))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.AnyOf<global::LlamaParse.FormsResultPage, global::LlamaParse.FailedFormsPage>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.FormsResultPage, global::LlamaParse.FailedFormsPage>), TypeInfoPropertyName = "AnyOfFormsResultPageFailedFormsPage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FormsResultPage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.Form>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GeminiEmbedding))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Grant))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Principal), TypeInfoPropertyName = "Principal2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.UserPrincipal))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.InvitePrincipal))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantPrincipalDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantPrincipalDiscriminatorType), TypeInfoPropertyName = "GrantPrincipalDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Scope), TypeInfoPropertyName = "Scope2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.OrganizationScope))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ProjectScope))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantScopeDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantScopeDiscriminatorType), TypeInfoPropertyName = "GrantScopeDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantRole), TypeInfoPropertyName = "GrantRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantCreateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantCreateRequestRole), TypeInfoPropertyName = "GrantCreateRequestRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantQueryResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.Grant>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantUpdateRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantUpdateRequestRole), TypeInfoPropertyName = "GrantUpdateRequestRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GroundedChar))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.GroundedWord>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GroundedWord))]
@@ -525,6 +549,25 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.MarkdownResultPage, global::LlamaParse.FailedMarkdownPage>), TypeInfoPropertyName = "AnyOfMarkdownResultPageFailedMarkdownPage2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MarkdownResultPage))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.MarkdownLineNumberAnnotation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MemberAccessRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MemberAccessRequestOrganizationRole), TypeInfoPropertyName = "MemberAccessRequestOrganizationRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ProjectRoleAssignment>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ProjectRoleAssignment))]
+    internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>), TypeInfoPropertyName = "CloudAstraDBVectorStore_7213cc45d352cf78")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>), TypeInfoPropertyName = "CloudBoxDataSource_44c4d8909c0abf11")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>?), TypeInfoPropertyName = "CloudAstraDBVectorStore_2b857d4e76ac6e71")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>?), TypeInfoPropertyName = "CloudBoxDataSource_ee99e0e6ec633008")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MemberAccessResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MetadataValue), TypeInfoPropertyName = "MetadataValue2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MetadataFilter))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<int?, double?, string, global::System.Collections.Generic.IList<string>, global::System.Collections.Generic.IList<double>, global::System.Collections.Generic.IList<int>>), TypeInfoPropertyName = "AnyOfInt32DoubleStringIListStringIListDoubleIListInt322")]
@@ -553,20 +596,6 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, bool>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.OrganizationQueryResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.OrganizationResponse>))]
-    internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>), TypeInfoPropertyName = "CloudAstraDBVectorStore_7213cc45d352cf78")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>), TypeInfoPropertyName = "CloudBoxDataSource_44c4d8909c0abf11")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>?), TypeInfoPropertyName = "CloudAstraDBVectorStore_2b857d4e76ac6e71")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>?), TypeInfoPropertyName = "CloudBoxDataSource_ee99e0e6ec633008")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.OrganizationResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PGVectorDistanceMethod), TypeInfoPropertyName = "PGVectorDistanceMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PGVectorVectorType), TypeInfoPropertyName = "PGVectorVectorType2")]
@@ -627,6 +656,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineConfigurationHashes))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.AutoTransformConfig, global::LlamaParse.AdvancedModeTransformConfig>), TypeInfoPropertyName = "AnyOfAutoTransformConfigAdvancedModeTransformConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineStatus), TypeInfoPropertyName = "PipelineStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusV1))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineMetadataConfig))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.EmbeddingConfig3), TypeInfoPropertyName = "EmbeddingConfig32")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineEmbeddingConfigDiscriminator))]
@@ -639,6 +669,11 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDataSourceStatus), TypeInfoPropertyName = "PipelineDataSourceStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDataSourceCreate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDataSourceUpdate))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatus))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusState), TypeInfoPropertyName = "PipelineDeletionStatusState2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusReason), TypeInfoPropertyName = "PipelineDeletionStatusReason2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusV1State), TypeInfoPropertyName = "PipelineDeletionStatusV1State2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusV1Reason), TypeInfoPropertyName = "PipelineDeletionStatusV1Reason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineFileStatus), TypeInfoPropertyName = "PipelineFileStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineFileCreate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineFileListResponse))]
@@ -667,9 +702,12 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ProjectQueryResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ProjectResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ProjectResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ProjectRoleAssignmentRole), TypeInfoPropertyName = "ProjectRoleAssignmentRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ReRankerType), TypeInfoPropertyName = "ReRankerType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RelatedNodeInfo))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.ObjectType?, string>), TypeInfoPropertyName = "AnyOfObjectTypeString2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RequiredWhenRuleTemplate))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RuleCondition))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RerankConfig2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RetrievalParams))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RetrievalResult))]
@@ -694,6 +732,14 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RevisionBBox))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.RevisionTargetSpan>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RevisionTargetSpan))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinition))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinitionName), TypeInfoPropertyName = "RoleDefinitionName2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinitionScopeType), TypeInfoPropertyName = "RoleDefinitionScopeType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.RoleDefinitionPermission>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinitionPermission), TypeInfoPropertyName = "RoleDefinitionPermission2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RuleConditionOperator), TypeInfoPropertyName = "RuleConditionOperator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.AnyOf<string, int?, double?, bool?>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?, double?, bool?>), TypeInfoPropertyName = "AnyOfStringInt32DoubleBoolean2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.SearchRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.SessionCreate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.SessionCreateSharedAccess), TypeInfoPropertyName = "SessionCreateSharedAccess2")]
@@ -757,6 +803,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.StructuredResultPageItemDiscriminatorType), TypeInfoPropertyName = "StructuredResultPageItemDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.Revision>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ParseConcernItem>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.SumRuleTemplate))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.TableCellStyle))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.TableTextRun>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.TableTextRun))]
@@ -780,6 +827,14 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.UsageMetric>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.AnyOf<string, int?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?>), TypeInfoPropertyName = "AnyOfStringInt322")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationFailure))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationRule))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.TemplateVariant1))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationRuleTemplateVariant1Discriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationRuleTemplateVariant1DiscriminatorType), TypeInfoPropertyName = "ValidationRuleTemplateVariant1DiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ValidationFailure>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationRules))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ValidationRule>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValueFilterOperator), TypeInfoPropertyName = "ValueFilterOperator2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?, bool?, double?, global::System.Collections.Generic.IList<global::LlamaParse.AnyOf<string, int?, bool?, double?>>>), TypeInfoPropertyName = "AnyOfStringInt32BooleanDoubleIListAnyOfStringInt32BooleanDouble2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.AnyOf<string, int?, bool?, double?>>))]
@@ -863,6 +918,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.CreateExtractReviewApiV2ExtractJobIdReviewPostOrigin), TypeInfoPropertyName = "CreateExtractReviewApiV2ExtractJobIdReviewPostOrigin2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ListPipelinesApiV2PipelinesGetPipelineType), TypeInfoPropertyName = "ListPipelinesApiV2PipelinesGetPipelineType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.QueryWebhookConfigsApiV2WebhookConfigsGetTenantType), TypeInfoPropertyName = "QueryWebhookConfigsApiV2WebhookConfigsGetTenantType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType), TypeInfoPropertyName = "QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ListBatchesApiV2BatchesGetStatus), TypeInfoPropertyName = "ListBatchesApiV2BatchesGetStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ListVerifyJobsApiAlphaVerifyGetStatus), TypeInfoPropertyName = "ListVerifyJobsApiAlphaVerifyGetStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.DataSource>))]
@@ -876,6 +932,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.TextNode>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.LlamaParseSupportedFileExtensions>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ExtractJob>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.RoleDefinition>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.NoneSegmentationConfig, global::LlamaParse.PageSegmentationConfig, global::LlamaParse.ElementSegmentationConfig>?), TypeInfoPropertyName = "NullableAnyOfNoneSegmentationConfigPageSegmentationConfigElementSegmentationConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.NoneChunkingConfig, global::LlamaParse.CharacterChunkingConfig, global::LlamaParse.TokenChunkingConfig, global::LlamaParse.SentenceChunkingConfig, global::LlamaParse.SemanticChunkingConfig>?), TypeInfoPropertyName = "NullableAnyOfNoneChunkingConfigCharacterChunkingConfigTokenChunkingConfigSentenceChunkingConfigSemanticChunkingConfig2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.DateTime?))]
@@ -962,7 +1019,15 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, global::LlamaParse.FormTableCellItems>?), TypeInfoPropertyName = "NullableAnyOfStringFormTableCellItems2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ItemsItem5?), TypeInfoPropertyName = "NullableItemsItem52")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FormTableCellItemsItemDiscriminatorType?), TypeInfoPropertyName = "NullableFormTableCellItemsItemDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.FormatRuleTemplateNamedFormat?), TypeInfoPropertyName = "NullableFormatRuleTemplateNamedFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.FormsResultPage, global::LlamaParse.FailedFormsPage>?), TypeInfoPropertyName = "NullableAnyOfFormsResultPageFailedFormsPage2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Principal?), TypeInfoPropertyName = "NullablePrincipal2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantPrincipalDiscriminatorType?), TypeInfoPropertyName = "NullableGrantPrincipalDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Scope?), TypeInfoPropertyName = "NullableScope2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantScopeDiscriminatorType?), TypeInfoPropertyName = "NullableGrantScopeDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantRole?), TypeInfoPropertyName = "NullableGrantRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantCreateRequestRole?), TypeInfoPropertyName = "NullableGrantCreateRequestRole2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.GrantUpdateRequestRole?), TypeInfoPropertyName = "NullableGrantUpdateRequestRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ItemsItem2?), TypeInfoPropertyName = "NullableItemsItem22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.HeaderItemItemDiscriminatorType?), TypeInfoPropertyName = "NullableHeaderItemItemDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Pooling?), TypeInfoPropertyName = "NullablePooling2")]
@@ -983,6 +1048,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.LlamaParseWebhookConfigurationWebhookOutputFormat?), TypeInfoPropertyName = "NullableLlamaParseWebhookConfigurationWebhookOutputFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ManagedIngestionStatus?), TypeInfoPropertyName = "NullableManagedIngestionStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.MarkdownResultPage, global::LlamaParse.FailedMarkdownPage>?), TypeInfoPropertyName = "NullableAnyOfMarkdownResultPageFailedMarkdownPage2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MemberAccessRequestOrganizationRole?), TypeInfoPropertyName = "NullableMemberAccessRequestOrganizationRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.MetadataValue?), TypeInfoPropertyName = "NullableMetadataValue2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<int?, double?, string, global::System.Collections.Generic.IList<string>, global::System.Collections.Generic.IList<double>, global::System.Collections.Generic.IList<int>>?), TypeInfoPropertyName = "NullableAnyOfInt32DoubleStringIListStringIListDoubleIListInt322")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.MetadataFilter, global::LlamaParse.MetadataFilters>?), TypeInfoPropertyName = "NullableAnyOfMetadataFilterMetadataFilters2")]
@@ -997,6 +1063,20 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PGVectorVectorType?), TypeInfoPropertyName = "NullablePGVectorVectorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ParseJobResponseStatus?), TypeInfoPropertyName = "NullableParseJobResponseStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.ParseJobResponseErrorCode?, string>?), TypeInfoPropertyName = "NullableAnyOfParseJobResponseErrorCodeString2")]
+    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>), TypeInfoPropertyName = "CloudAstraDBVectorStore_7213cc45d352cf78")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>), TypeInfoPropertyName = "CloudBoxDataSource_44c4d8909c0abf11")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>?), TypeInfoPropertyName = "CloudAstraDBVectorStore_2b857d4e76ac6e71")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>?), TypeInfoPropertyName = "CloudBoxDataSource_ee99e0e6ec633008")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ParseJobResponseErrorCode?), TypeInfoPropertyName = "NullableParseJobResponseErrorCode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.ParseRequestConfigurationTier?, string>?), TypeInfoPropertyName = "NullableAnyOfParseRequestConfigurationTierString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ParseRequestConfigurationTier?), TypeInfoPropertyName = "NullableParseRequestConfigurationTier2")]
@@ -1017,6 +1097,10 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineEmbeddingConfigDiscriminatorType?), TypeInfoPropertyName = "NullablePipelineEmbeddingConfigDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineCreateEmbeddingConfigVariant1DiscriminatorType?), TypeInfoPropertyName = "NullablePipelineCreateEmbeddingConfigVariant1DiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDataSourceStatus?), TypeInfoPropertyName = "NullablePipelineDataSourceStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusState?), TypeInfoPropertyName = "NullablePipelineDeletionStatusState2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusReason?), TypeInfoPropertyName = "NullablePipelineDeletionStatusReason2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusV1State?), TypeInfoPropertyName = "NullablePipelineDeletionStatusV1State2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineDeletionStatusV1Reason?), TypeInfoPropertyName = "NullablePipelineDeletionStatusV1Reason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineFileStatus?), TypeInfoPropertyName = "NullablePipelineFileStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineFileResponseStatus?), TypeInfoPropertyName = "NullablePipelineFileResponseStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineListItemStatus?), TypeInfoPropertyName = "NullablePipelineListItemStatus2")]
@@ -1025,10 +1109,16 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineResponseStatus?), TypeInfoPropertyName = "NullablePipelineResponseStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.PipelineUpdateEmbeddingConfigVariant1DiscriminatorType?), TypeInfoPropertyName = "NullablePipelineUpdateEmbeddingConfigVariant1DiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RetrievalMode?), TypeInfoPropertyName = "NullableRetrievalMode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ProjectRoleAssignmentRole?), TypeInfoPropertyName = "NullableProjectRoleAssignmentRole2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ReRankerType?), TypeInfoPropertyName = "NullableReRankerType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.ObjectType?, string>?), TypeInfoPropertyName = "NullableAnyOfObjectTypeString2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<global::LlamaParse.ValueFilter, global::System.Collections.Generic.IList<global::LlamaParse.NumericRangeFilter>>?), TypeInfoPropertyName = "NullableAnyOfValueFilterIListNumericRangeFilter2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RevisionType?), TypeInfoPropertyName = "NullableRevisionType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinitionName?), TypeInfoPropertyName = "NullableRoleDefinitionName2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinitionScopeType?), TypeInfoPropertyName = "NullableRoleDefinitionScopeType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RoleDefinitionPermission?), TypeInfoPropertyName = "NullableRoleDefinitionPermission2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.RuleConditionOperator?), TypeInfoPropertyName = "NullableRuleConditionOperator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?, double?, bool?>?), TypeInfoPropertyName = "NullableAnyOfStringInt32DoubleBoolean2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.SessionCreateSharedAccess?), TypeInfoPropertyName = "NullableSessionCreateSharedAccess2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.SessionDetailSharedAccess?), TypeInfoPropertyName = "NullableSessionDetailSharedAccess2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.EventsItem?), TypeInfoPropertyName = "NullableEventsItem2")]
@@ -1054,6 +1144,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.UsageMetricEventType?), TypeInfoPropertyName = "NullableUsageMetricEventType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.UsageMetricAggregateResponseGroupByItem?), TypeInfoPropertyName = "NullableUsageMetricAggregateResponseGroupByItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?>?), TypeInfoPropertyName = "NullableAnyOfStringInt322")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValidationRuleTemplateVariant1DiscriminatorType?), TypeInfoPropertyName = "NullableValidationRuleTemplateVariant1DiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ValueFilterOperator?), TypeInfoPropertyName = "NullableValueFilterOperator2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?, bool?, double?, global::System.Collections.Generic.IList<global::LlamaParse.AnyOf<string, int?, bool?, double?>>>?), TypeInfoPropertyName = "NullableAnyOfStringInt32BooleanDoubleIListAnyOfStringInt32BooleanDouble2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?, bool?, double?>?), TypeInfoPropertyName = "NullableAnyOfStringInt32BooleanDouble2")]
@@ -1063,20 +1154,6 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.VerifyResultVerdict?), TypeInfoPropertyName = "NullableVerifyResultVerdict2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.VertexEmbeddingMode?), TypeInfoPropertyName = "NullableVertexEmbeddingMode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.WebhookConfigCreateRequestWebhookEventsVariant1Item?), TypeInfoPropertyName = "NullableWebhookConfigCreateRequestWebhookEventsVariant1Item2")]
-    internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>), TypeInfoPropertyName = "CloudAstraDBVectorStore_7213cc45d352cf78")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>), TypeInfoPropertyName = "CloudBoxDataSource_44c4d8909c0abf11")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudPineconeVectorStore, global::LlamaParse.CloudPostgresVectorStore, global::LlamaParse.CloudQdrantVectorStore, global::LlamaParse.CloudAzureAISearchVectorStore, global::LlamaParse.CloudMongoDBAtlasVectorSearch, global::LlamaParse.CloudMilvusVectorStore, global::LlamaParse.CloudAstraDBVectorStore>?), TypeInfoPropertyName = "CloudAstraDBVectorStore_2b857d4e76ac6e71")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::LlamaParse.CloudS3DataSource, global::LlamaParse.CloudAzStorageBlobDataSource, global::LlamaParse.CloudGoogleDriveDataSource, global::LlamaParse.CloudOneDriveDataSource, global::LlamaParse.CloudSharepointDataSource, global::LlamaParse.CloudSlackDataSource, global::LlamaParse.CloudNotionPageDataSource, global::LlamaParse.CloudConfluenceDataSource, global::LlamaParse.CloudJiraDataSource, global::LlamaParse.CloudJiraDataSourceV2, global::LlamaParse.CloudBoxDataSource>?), TypeInfoPropertyName = "CloudBoxDataSource_ee99e0e6ec633008")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.WebhookConfigCreateRequestWebhookOutputFormat?), TypeInfoPropertyName = "NullableWebhookConfigCreateRequestWebhookOutputFormat2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.WebhookConfigResponseTenantType?), TypeInfoPropertyName = "NullableWebhookConfigResponseTenantType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.WebhookConfigResponseWebhookEventsVariant1Item?), TypeInfoPropertyName = "NullableWebhookConfigResponseWebhookEventsVariant1Item2")]
@@ -1110,6 +1187,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.CreateExtractReviewApiV2ExtractJobIdReviewPostOrigin?), TypeInfoPropertyName = "NullableCreateExtractReviewApiV2ExtractJobIdReviewPostOrigin2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ListPipelinesApiV2PipelinesGetPipelineType?), TypeInfoPropertyName = "NullableListPipelinesApiV2PipelinesGetPipelineType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.QueryWebhookConfigsApiV2WebhookConfigsGetTenantType?), TypeInfoPropertyName = "NullableQueryWebhookConfigsApiV2WebhookConfigsGetTenantType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType?), TypeInfoPropertyName = "NullableQueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ListBatchesApiV2BatchesGetStatus?), TypeInfoPropertyName = "NullableListBatchesApiV2BatchesGetStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ListVerifyJobsApiAlphaVerifyGetStatus?), TypeInfoPropertyName = "NullableListVerifyJobsApiAlphaVerifyGetStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AggregateGroup>))]
@@ -1141,6 +1219,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ExtractReviewFieldChange>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ExtractReviewFlag>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ExtractV2Job>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ValidationRuleResult>))]
     #pragma warning disable CS0618 // This registration names a deprecated API model.
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.FileAttachmentMetadata>))]
     #pragma warning restore CS0618
@@ -1168,6 +1247,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.GroundedLine>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AnyOf<global::LlamaParse.FormsResultPage, global::LlamaParse.FailedFormsPage>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.Form>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.Grant>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.GroundedWord>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.GroundedChar>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ValidationError>))]
@@ -1184,6 +1264,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.IngestionErrorResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AnyOf<global::LlamaParse.MarkdownResultPage, global::LlamaParse.FailedMarkdownPage>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.MarkdownLineNumberAnnotation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ProjectRoleAssignment>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<int?, double?, string, global::System.Collections.Generic.List<string>, global::System.Collections.Generic.List<double>, global::System.Collections.Generic.List<int>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<double>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AnyOf<global::LlamaParse.MetadataFilter, global::LlamaParse.MetadataFilters>>))]
@@ -1211,6 +1292,8 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.TextNodeWithScore>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.Retriever>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.RevisionTargetSpan>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.RoleDefinitionPermission>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AnyOf<string, int?, double?, bool?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.EventsItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ChatSessionSummary>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.SplitCategory>))]
@@ -1236,6 +1319,8 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.UsageMetricAggregateBucket>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.UsageMetric>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AnyOf<string, int?>>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ValidationFailure>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ValidationRule>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<string, int?, bool?, double?, global::System.Collections.Generic.List<global::LlamaParse.AnyOf<string, int?, bool?, double?>>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.AnyOf<string, int?, bool?, double?>>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.VerifyRegion>))]
@@ -1269,6 +1354,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.TextNode>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.LlamaParseSupportedFileExtensions>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ExtractJob>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.RoleDefinition>))]
     internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1317,6 +1403,8 @@ namespace LlamaParse
             options.Converters.Add(new global::LlamaParse.JsonConverters.ValueItemsVariant1ItemJsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.ItemsItem3JsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.ItemsItem5JsonConverter());
+            options.Converters.Add(new global::LlamaParse.JsonConverters.PrincipalJsonConverter());
+            options.Converters.Add(new global::LlamaParse.JsonConverters.ScopeJsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.ItemsItem2JsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.MetadataScalarValueJsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.MetadataValueJsonConverter());
@@ -1326,6 +1414,7 @@ namespace LlamaParse
             options.Converters.Add(new global::LlamaParse.JsonConverters.EmbeddingConfigVariant12JsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.EventsItemJsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.ItemsItem6JsonConverter());
+            options.Converters.Add(new global::LlamaParse.JsonConverters.TemplateVariant1JsonConverter());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<global::LlamaParse.NoneSegmentationConfig, global::LlamaParse.PageSegmentationConfig, global::LlamaParse.ElementSegmentationConfig>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<global::LlamaParse.NoneChunkingConfig, global::LlamaParse.CharacterChunkingConfig, global::LlamaParse.TokenChunkingConfig, global::LlamaParse.SentenceChunkingConfig, global::LlamaParse.SemanticChunkingConfig>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<double?, string>());
@@ -1446,6 +1535,7 @@ namespace LlamaParse
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<global::LlamaParse.ObjectType?, string>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<object, global::System.Collections.Generic.IList<object>, string, int?, double?, bool?>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<global::LlamaParse.ValueFilter, global::System.Collections.Generic.IList<global::LlamaParse.NumericRangeFilter>>());
+            options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<string, int?, double?, bool?>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<string, global::System.Collections.Generic.IList<string>>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<global::LlamaParse.StructuredResultPage, global::LlamaParse.FailedStructuredPage>());
             options.Converters.Add(new global::LlamaParse.JsonConverters.AnyOfJsonConverter<string, int?, double?>());
@@ -1684,6 +1774,30 @@ namespace LlamaParse
 
                     || typeToConvert == typeof(global::LlamaParse.FormTableCellItemsItemDiscriminatorType?)
 
+                    || typeToConvert == typeof(global::LlamaParse.FormatRuleTemplateNamedFormat)
+
+                    || typeToConvert == typeof(global::LlamaParse.FormatRuleTemplateNamedFormat?)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantPrincipalDiscriminatorType)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantPrincipalDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantScopeDiscriminatorType)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantScopeDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantRole)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantRole?)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantCreateRequestRole)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantCreateRequestRole?)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantUpdateRequestRole)
+
+                    || typeToConvert == typeof(global::LlamaParse.GrantUpdateRequestRole?)
+
                     || typeToConvert == typeof(global::LlamaParse.HeaderItemItemDiscriminatorType)
 
                     || typeToConvert == typeof(global::LlamaParse.HeaderItemItemDiscriminatorType?)
@@ -1739,6 +1853,10 @@ namespace LlamaParse
                     || typeToConvert == typeof(global::LlamaParse.ManagedIngestionStatus)
 
                     || typeToConvert == typeof(global::LlamaParse.ManagedIngestionStatus?)
+
+                    || typeToConvert == typeof(global::LlamaParse.MemberAccessRequestOrganizationRole)
+
+                    || typeToConvert == typeof(global::LlamaParse.MemberAccessRequestOrganizationRole?)
 
                     || typeToConvert == typeof(global::LlamaParse.MessageRole)
 
@@ -1832,6 +1950,22 @@ namespace LlamaParse
 
                     || typeToConvert == typeof(global::LlamaParse.PipelineDataSourceStatus?)
 
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusState)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusState?)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusReason)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusReason?)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1State)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1State?)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1Reason)
+
+                    || typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1Reason?)
+
                     || typeToConvert == typeof(global::LlamaParse.PipelineFileStatus)
 
                     || typeToConvert == typeof(global::LlamaParse.PipelineFileStatus?)
@@ -1868,6 +2002,10 @@ namespace LlamaParse
 
                     || typeToConvert == typeof(global::LlamaParse.Pooling?)
 
+                    || typeToConvert == typeof(global::LlamaParse.ProjectRoleAssignmentRole)
+
+                    || typeToConvert == typeof(global::LlamaParse.ProjectRoleAssignmentRole?)
+
                     || typeToConvert == typeof(global::LlamaParse.PublicModelName)
 
                     || typeToConvert == typeof(global::LlamaParse.PublicModelName?)
@@ -1883,6 +2021,22 @@ namespace LlamaParse
                     || typeToConvert == typeof(global::LlamaParse.RevisionType)
 
                     || typeToConvert == typeof(global::LlamaParse.RevisionType?)
+
+                    || typeToConvert == typeof(global::LlamaParse.RoleDefinitionName)
+
+                    || typeToConvert == typeof(global::LlamaParse.RoleDefinitionName?)
+
+                    || typeToConvert == typeof(global::LlamaParse.RoleDefinitionScopeType)
+
+                    || typeToConvert == typeof(global::LlamaParse.RoleDefinitionScopeType?)
+
+                    || typeToConvert == typeof(global::LlamaParse.RoleDefinitionPermission)
+
+                    || typeToConvert == typeof(global::LlamaParse.RoleDefinitionPermission?)
+
+                    || typeToConvert == typeof(global::LlamaParse.RuleConditionOperator)
+
+                    || typeToConvert == typeof(global::LlamaParse.RuleConditionOperator?)
 
                     || typeToConvert == typeof(global::LlamaParse.SessionCreateSharedAccess)
 
@@ -1963,6 +2117,10 @@ namespace LlamaParse
                     || typeToConvert == typeof(global::LlamaParse.UsageMetricAggregateResponseGroupByItem)
 
                     || typeToConvert == typeof(global::LlamaParse.UsageMetricAggregateResponseGroupByItem?)
+
+                    || typeToConvert == typeof(global::LlamaParse.ValidationRuleTemplateVariant1DiscriminatorType)
+
+                    || typeToConvert == typeof(global::LlamaParse.ValidationRuleTemplateVariant1DiscriminatorType?)
 
                     || typeToConvert == typeof(global::LlamaParse.ValueFilterOperator)
 
@@ -2123,6 +2281,10 @@ namespace LlamaParse
                     || typeToConvert == typeof(global::LlamaParse.QueryWebhookConfigsApiV2WebhookConfigsGetTenantType)
 
                     || typeToConvert == typeof(global::LlamaParse.QueryWebhookConfigsApiV2WebhookConfigsGetTenantType?)
+
+                    || typeToConvert == typeof(global::LlamaParse.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType)
+
+                    || typeToConvert == typeof(global::LlamaParse.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType?)
 
                     || typeToConvert == typeof(global::LlamaParse.ListBatchesApiV2BatchesGetStatus)
 
@@ -2657,6 +2819,66 @@ namespace LlamaParse
                     return new global::LlamaParse.JsonConverters.FormTableCellItemsItemDiscriminatorTypeNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LlamaParse.FormatRuleTemplateNamedFormat))
+                {
+                    return new global::LlamaParse.JsonConverters.FormatRuleTemplateNamedFormatJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.FormatRuleTemplateNamedFormat?))
+                {
+                    return new global::LlamaParse.JsonConverters.FormatRuleTemplateNamedFormatNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantPrincipalDiscriminatorType))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantPrincipalDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantPrincipalDiscriminatorType?))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantPrincipalDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantScopeDiscriminatorType))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantScopeDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantScopeDiscriminatorType?))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantScopeDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantRole))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantRole?))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantRoleNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantCreateRequestRole))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantCreateRequestRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantCreateRequestRole?))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantCreateRequestRoleNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantUpdateRequestRole))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantUpdateRequestRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.GrantUpdateRequestRole?))
+                {
+                    return new global::LlamaParse.JsonConverters.GrantUpdateRequestRoleNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LlamaParse.HeaderItemItemDiscriminatorType))
                 {
                     return new global::LlamaParse.JsonConverters.HeaderItemItemDiscriminatorTypeJsonConverter();
@@ -2795,6 +3017,16 @@ namespace LlamaParse
                 if (typeToConvert == typeof(global::LlamaParse.ManagedIngestionStatus?))
                 {
                     return new global::LlamaParse.JsonConverters.ManagedIngestionStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.MemberAccessRequestOrganizationRole))
+                {
+                    return new global::LlamaParse.JsonConverters.MemberAccessRequestOrganizationRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.MemberAccessRequestOrganizationRole?))
+                {
+                    return new global::LlamaParse.JsonConverters.MemberAccessRequestOrganizationRoleNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LlamaParse.MessageRole))
@@ -3027,6 +3259,46 @@ namespace LlamaParse
                     return new global::LlamaParse.JsonConverters.PipelineDataSourceStatusNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusState))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusStateJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusState?))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusStateNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusReason))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusReasonJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusReason?))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusReasonNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1State))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusV1StateJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1State?))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusV1StateNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1Reason))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusV1ReasonJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.PipelineDeletionStatusV1Reason?))
+                {
+                    return new global::LlamaParse.JsonConverters.PipelineDeletionStatusV1ReasonNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LlamaParse.PipelineFileStatus))
                 {
                     return new global::LlamaParse.JsonConverters.PipelineFileStatusJsonConverter();
@@ -3117,6 +3389,16 @@ namespace LlamaParse
                     return new global::LlamaParse.JsonConverters.PoolingNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::LlamaParse.ProjectRoleAssignmentRole))
+                {
+                    return new global::LlamaParse.JsonConverters.ProjectRoleAssignmentRoleJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ProjectRoleAssignmentRole?))
+                {
+                    return new global::LlamaParse.JsonConverters.ProjectRoleAssignmentRoleNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::LlamaParse.PublicModelName))
                 {
                     return new global::LlamaParse.JsonConverters.PublicModelNameJsonConverter();
@@ -3155,6 +3437,46 @@ namespace LlamaParse
                 if (typeToConvert == typeof(global::LlamaParse.RevisionType?))
                 {
                     return new global::LlamaParse.JsonConverters.RevisionTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RoleDefinitionName))
+                {
+                    return new global::LlamaParse.JsonConverters.RoleDefinitionNameJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RoleDefinitionName?))
+                {
+                    return new global::LlamaParse.JsonConverters.RoleDefinitionNameNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RoleDefinitionScopeType))
+                {
+                    return new global::LlamaParse.JsonConverters.RoleDefinitionScopeTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RoleDefinitionScopeType?))
+                {
+                    return new global::LlamaParse.JsonConverters.RoleDefinitionScopeTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RoleDefinitionPermission))
+                {
+                    return new global::LlamaParse.JsonConverters.RoleDefinitionPermissionJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RoleDefinitionPermission?))
+                {
+                    return new global::LlamaParse.JsonConverters.RoleDefinitionPermissionNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RuleConditionOperator))
+                {
+                    return new global::LlamaParse.JsonConverters.RuleConditionOperatorJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.RuleConditionOperator?))
+                {
+                    return new global::LlamaParse.JsonConverters.RuleConditionOperatorNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LlamaParse.SessionCreateSharedAccess))
@@ -3355,6 +3677,16 @@ namespace LlamaParse
                 if (typeToConvert == typeof(global::LlamaParse.UsageMetricAggregateResponseGroupByItem?))
                 {
                     return new global::LlamaParse.JsonConverters.UsageMetricAggregateResponseGroupByItemNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ValidationRuleTemplateVariant1DiscriminatorType))
+                {
+                    return new global::LlamaParse.JsonConverters.ValidationRuleTemplateVariant1DiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ValidationRuleTemplateVariant1DiscriminatorType?))
+                {
+                    return new global::LlamaParse.JsonConverters.ValidationRuleTemplateVariant1DiscriminatorTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LlamaParse.ValueFilterOperator))
@@ -3755,6 +4087,16 @@ namespace LlamaParse
                 if (typeToConvert == typeof(global::LlamaParse.QueryWebhookConfigsApiV2WebhookConfigsGetTenantType?))
                 {
                     return new global::LlamaParse.JsonConverters.QueryWebhookConfigsApiV2WebhookConfigsGetTenantTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType))
+                {
+                    return new global::LlamaParse.JsonConverters.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeType?))
+                {
+                    return new global::LlamaParse.JsonConverters.QueryGrantsApiV2OrganizationsOrganizationIdGrantsGetScopeTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LlamaParse.ListBatchesApiV2BatchesGetStatus))

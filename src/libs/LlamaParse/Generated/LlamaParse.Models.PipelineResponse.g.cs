@@ -56,6 +56,12 @@ namespace LlamaParse
         public global::LlamaParse.PipelineResponseStatus? Status { get; set; }
 
         /// <summary>
+        /// Current deletion progress, or null if no details are available.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("deletion_status")]
+        public global::LlamaParse.PipelineDeletionStatus? DeletionStatus { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -85,6 +91,9 @@ namespace LlamaParse
         /// <param name="status">
         /// The pipeline's current status.
         /// </param>
+        /// <param name="deletionStatus">
+        /// Current deletion progress, or null if no details are available.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -95,7 +104,8 @@ namespace LlamaParse
             global::LlamaParse.PipelineResponsePipelineType pipelineType,
             global::System.DateTime? createdAt,
             global::System.DateTime? updatedAt,
-            global::LlamaParse.PipelineResponseStatus? status)
+            global::LlamaParse.PipelineResponseStatus? status,
+            global::LlamaParse.PipelineDeletionStatus? deletionStatus)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.CreatedAt = createdAt;
@@ -104,6 +114,7 @@ namespace LlamaParse
             this.ProjectId = projectId ?? throw new global::System.ArgumentNullException(nameof(projectId));
             this.PipelineType = pipelineType;
             this.Status = status;
+            this.DeletionStatus = deletionStatus;
         }
 
         /// <summary>

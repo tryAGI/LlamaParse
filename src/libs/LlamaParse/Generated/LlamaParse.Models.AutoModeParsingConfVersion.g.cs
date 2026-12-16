@@ -15,11 +15,11 @@ namespace LlamaParse
         /// <summary>
         ///
         /// </summary>
-        x20261207,
+        x20261214,
         /// <summary>
         ///
         /// </summary>
-        x20261214,
+        x20261215,
         /// <summary>
         ///
         /// </summary>
@@ -39,8 +39,8 @@ namespace LlamaParse
             return value switch
             {
                 AutoModeParsingConfVersion.x20261130 => "2026-11-30",
-                AutoModeParsingConfVersion.x20261207 => "2026-12-07",
                 AutoModeParsingConfVersion.x20261214 => "2026-12-14",
+                AutoModeParsingConfVersion.x20261215 => "2026-12-15",
                 AutoModeParsingConfVersion.Latest => "latest",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
@@ -53,8 +53,8 @@ namespace LlamaParse
             return value switch
             {
                 "2026-11-30" => AutoModeParsingConfVersion.x20261130,
-                "2026-12-07" => AutoModeParsingConfVersion.x20261207,
                 "2026-12-14" => AutoModeParsingConfVersion.x20261214,
+                "2026-12-15" => AutoModeParsingConfVersion.x20261215,
                 "latest" => AutoModeParsingConfVersion.Latest,
                 _ => null,
             };

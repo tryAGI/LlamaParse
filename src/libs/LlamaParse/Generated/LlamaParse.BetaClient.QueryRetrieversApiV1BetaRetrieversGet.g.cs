@@ -68,7 +68,7 @@ namespace LlamaParse
         /// Cursor from the previous page's `next_page_token`.
         /// </param>
         /// <param name="includeTotal">
-        /// Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.<br/>
+        /// Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="session"></param>
@@ -115,7 +115,7 @@ namespace LlamaParse
         /// Cursor from the previous page's `next_page_token`.
         /// </param>
         /// <param name="includeTotal">
-        /// Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.<br/>
+        /// Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.<br/>
         /// Default Value: false
         /// </param>
         /// <param name="session"></param>

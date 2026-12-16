@@ -16,6 +16,10 @@ namespace LlamaParse
         ///
         /// </summary>
         RequiredEmpty,
+        /// <summary>
+        ///
+        /// </summary>
+        RuleFailed,
     }
 
     /// <summary>
@@ -32,6 +36,7 @@ namespace LlamaParse
             {
                 ExtractReviewFlagReason.BelowThreshold => "below_threshold",
                 ExtractReviewFlagReason.RequiredEmpty => "required_empty",
+                ExtractReviewFlagReason.RuleFailed => "rule_failed",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -44,6 +49,7 @@ namespace LlamaParse
             {
                 "below_threshold" => ExtractReviewFlagReason.BelowThreshold,
                 "required_empty" => ExtractReviewFlagReason.RequiredEmpty,
+                "rule_failed" => ExtractReviewFlagReason.RuleFailed,
                 _ => null,
             };
         }
