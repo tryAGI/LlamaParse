@@ -111,6 +111,12 @@ namespace LlamaParse
         public global::LlamaParse.PipelineListItemStatus? Status { get; set; }
 
         /// <summary>
+        /// Current deletion progress, or null if no details are available.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("deletion_status")]
+        public global::LlamaParse.PipelineDeletionStatusV1? DeletionStatus { get; set; }
+
+        /// <summary>
         /// Metadata configuration for the pipeline.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("metadata_config")]
@@ -176,6 +182,9 @@ namespace LlamaParse
         /// <param name="status">
         /// Status of the pipeline.
         /// </param>
+        /// <param name="deletionStatus">
+        /// Current deletion progress, or null if no details are available.
+        /// </param>
         /// <param name="metadataConfig">
         /// Metadata configuration for the pipeline.
         /// </param>
@@ -202,6 +211,7 @@ namespace LlamaParse
             global::LlamaParse.LlamaParseParameters? llamaParseParameters,
             global::LlamaParse.DataSink? dataSink,
             global::LlamaParse.PipelineListItemStatus? status,
+            global::LlamaParse.PipelineDeletionStatusV1? deletionStatus,
             global::LlamaParse.PipelineMetadataConfig? metadataConfig,
             global::LlamaParse.EmbeddingConfigVariant13? embeddingConfig)
         {
@@ -221,6 +231,7 @@ namespace LlamaParse
             this.LlamaParseParameters = llamaParseParameters;
             this.DataSink = dataSink;
             this.Status = status;
+            this.DeletionStatus = deletionStatus;
             this.MetadataConfig = metadataConfig;
             this.EmbeddingConfig = embeddingConfig;
         }

@@ -14638,11 +14638,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.",
+              "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.",
               "default": false,
               "title": "Include Total"
             },
-            "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for."
+            "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it."
           },
           {
             "name": "project_id",
@@ -14822,11 +14822,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.",
+              "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.",
               "default": false,
               "title": "Include Total"
             },
-            "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for."
+            "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it."
           },
           {
             "name": "session",
@@ -22133,6 +22133,18 @@
             "description": "Token from the previous page."
           },
           {
+            "name": "include_failed_rules",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Return the failed validation rules each approval recorded.",
+              "default": false,
+              "title": "Include Failed Rules"
+            },
+            "description": "Return the failed validation rules each approval recorded."
+          },
+          {
             "name": "project_id",
             "in": "query",
             "required": false,
@@ -22469,11 +22481,11 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for.",
+              "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.",
               "default": false,
               "title": "Include Total"
             },
-            "description": "Return `total_size`, a count of every row matching the filter. It is a second query on every page, so it is off unless asked for."
+            "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it."
           },
           {
             "name": "session",
@@ -22897,6 +22909,564 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OrganizationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/organizations/{organization_id}/grants": {
+      "get": {
+        "tags": [
+          "V2",
+          "Organizations"
+        ],
+        "summary": "Query Grants",
+        "description": "List the grants on an organization and its projects, newest first.\n\nAnyone in the organization can list their own grants (`user_id` set to their ID, no\n`email`). Listing anyone else's needs a role on the organization.",
+        "operationId": "query_grants_api_v2_organizations__organization_id__grants_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this user's grants.",
+              "title": "User Id"
+            },
+            "description": "Only this user's grants."
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this pending invitation's grants.",
+              "title": "Email"
+            },
+            "description": "Only this pending invitation's grants."
+          },
+          {
+            "name": "project_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only grants on this project.",
+              "title": "Project Id"
+            },
+            "description": "Only grants on this project."
+          },
+          {
+            "name": "scope_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "organization",
+                    "project"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only grants on the organization, or only grants on its projects.",
+              "title": "Scope Type"
+            },
+            "description": "Only grants on the organization, or only grants on its projects."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "description": "Number of items per page",
+              "default": 50,
+              "title": "Page Size"
+            },
+            "description": "Number of items per page"
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Cursor from the previous page's `next_page_token`.",
+              "title": "Page Token"
+            },
+            "description": "Cursor from the previous page's `next_page_token`."
+          },
+          {
+            "name": "include_total",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it.",
+              "default": false,
+              "title": "Include Total"
+            },
+            "description": "Include `total_size`, the count of matching items. Adds latency, so leave it off unless you need it."
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrantQueryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "V2",
+          "Organizations"
+        ],
+        "summary": "Create Grant",
+        "description": "Grant a member a role on the organization or one of its projects.\n\nReturns 409 when the member already holds a role at that scope; change that grant instead.\nNeeds the `admin` role on the organization: other members get 404, as if it didn't exist,\nand a project-scoped API key gets 403.",
+        "operationId": "create_grant_api_v2_organizations__organization_id__grants_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grant"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/organizations/{organization_id}/grants/{grant_id}": {
+      "put": {
+        "tags": [
+          "V2",
+          "Organizations"
+        ],
+        "summary": "Update Grant",
+        "description": "Change the role a grant holds.\n\nNeeds the `admin` role on the organization: other members get 404, as if it didn't exist,\nand a project-scoped API key gets 403.",
+        "operationId": "update_grant_api_v2_organizations__organization_id__grants__grant_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "grant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Grant Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GrantUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grant"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "V2",
+          "Organizations"
+        ],
+        "summary": "Delete Grant",
+        "description": "Delete a grant.\n\nReturns 409 when it is the member's last grant in the organization; remove the member instead.\nNeeds the `admin` role on the organization: other members get 404, as if it didn't exist,\nand a project-scoped API key gets 403.",
+        "operationId": "delete_grant_api_v2_organizations__organization_id__grants__grant_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "grant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Grant Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/organizations/{organization_id}/users/{user_id}/access": {
+      "put": {
+        "tags": [
+          "V2",
+          "Organizations"
+        ],
+        "summary": "Set Member Access",
+        "description": "Set every role a member holds in the organization, replacing the ones they hold now.\n\nThe changes apply together or not at all. Returns the member's grants afterwards.\nNeeds the `admin` role on the organization: other members get 404, as if it didn't exist,\nand a project-scoped API key gets 403.",
+        "operationId": "set_member_access_api_v2_organizations__organization_id__users__user_id__access_put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "User Id"
+            }
+          },
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organization Id"
+            }
+          },
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberAccessRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberAccessResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/roles": {
+      "get": {
+        "tags": [
+          "V2",
+          "Roles"
+        ],
+        "summary": "List Roles",
+        "description": "List the roles a grant can hold on an organization or a project, and what each allows.",
+        "operationId": "list_roles_api_v2_roles_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoleDefinition"
+                  },
+                  "maxItems": 12,
+                  "title": "Response List Roles Api V2 Roles Get"
                 }
               }
             }
@@ -25200,8 +25770,8 @@
                 "type": "string",
                 "enum": [
                   "latest",
+                  "2026-12-15",
                   "2026-12-14",
-                  "2026-12-07",
                   "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
@@ -25214,7 +25784,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the override tier. Required when `tier` is set. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-15`\n- `agentic`: `2026-12-15`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "custom_prompt": {
             "anyOf": [
@@ -33093,6 +33663,24 @@
         "title": "ExtractReviewApproveRequest",
         "description": "Approve the reviewed result."
       },
+      "ExtractReviewApprovedDetail": {
+        "properties": {
+          "failed_rules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Failed Rules",
+            "description": "Names of the validation rules the approved result fails."
+          }
+        },
+        "type": "object",
+        "required": [
+          "failed_rules"
+        ],
+        "title": "ExtractReviewApprovedDetail",
+        "description": "What an `approved` entry records when validation rules still failed."
+      },
       "ExtractReviewCreateRequest": {
         "properties": {
           "confidence_threshold": {
@@ -33442,7 +34030,8 @@
             "type": "string",
             "enum": [
               "below_threshold",
-              "required_empty"
+              "required_empty",
+              "rule_failed"
             ],
             "title": "Reason",
             "description": "below_threshold, or required_empty for a required field left empty."
@@ -35307,6 +35896,41 @@
         ],
         "title": "ExtractV2SchemaValidateResponse",
         "description": "Response schema for schema validation."
+      },
+      "ExtractValidationResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "failed when a rule fails; incomplete when none fails but one was skipped, so nothing confirmed it; otherwise passed.",
+            "examples": [
+              "failed"
+            ]
+          },
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version",
+            "description": "Names the rules that ran by their content. The same rules give the same version, and any change to them, a reorder included, gives a new one.",
+            "examples": [
+              "3f2a9c1e0b7d4a68"
+            ]
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationRuleResult"
+            },
+            "type": "array",
+            "title": "Rules"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "rules_version",
+          "rules"
+        ],
+        "title": "ExtractValidationResult",
+        "description": "The job's validation rule results, in the order the rules are saved."
       },
       "ExtractedFieldMetadata": {
         "properties": {
@@ -37702,6 +38326,70 @@
         "title": "FormTextGrounding",
         "description": "Supported text with half-open UTF-8 byte spans into the complete property string."
       },
+      "FormatRuleTemplate": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "format",
+            "title": "Type"
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "pattern": "^/",
+            "title": "Field",
+            "description": "The field to check. In a list, every item's value."
+          },
+          "named_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "aba_routing",
+                  "iban",
+                  "swift_bic",
+                  "card_number",
+                  "vat_id",
+                  "ean_upc",
+                  "isin",
+                  "us_ssn"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Named Format",
+            "description": "An identifier checked by structure and check digit."
+          },
+          "pattern": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pattern",
+            "description": "A regular expression each whole value must match.",
+            "examples": [
+              "[A-Z]{3}\\d{6}"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "field"
+        ],
+        "title": "FormatRuleTemplate",
+        "description": "A field whose every value is a valid named format, or matches a pattern."
+      },
       "FormsResult": {
         "properties": {
           "pages": {
@@ -37924,6 +38612,219 @@
         },
         "type": "object",
         "title": "GeminiEmbeddingConfig"
+      },
+      "Grant": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The grant's ID."
+          },
+          "principal": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UserPrincipal"
+              },
+              {
+                "$ref": "#/components/schemas/InvitePrincipal"
+              }
+            ],
+            "title": "Principal",
+            "description": "Who holds the role.",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "invite": "#/components/schemas/InvitePrincipal",
+                "user": "#/components/schemas/UserPrincipal"
+              }
+            }
+          },
+          "scope": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationScope"
+              },
+              {
+                "$ref": "#/components/schemas/ProjectScope"
+              }
+            ],
+            "title": "Scope",
+            "description": "Where the role is held.",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "organization": "#/components/schemas/OrganizationScope",
+                "project": "#/components/schemas/ProjectScope"
+              }
+            }
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "viewer",
+              "viewer_v2",
+              "agent_viewer"
+            ],
+            "title": "Role",
+            "description": "The role held."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "When the grant was created."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At",
+            "description": "When the grant last changed."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "principal",
+          "scope",
+          "role",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "Grant",
+        "description": "A role one principal holds on an organization or one of its projects."
+      },
+      "GrantCreateRequest": {
+        "properties": {
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id",
+            "description": "The member to grant the role to. Set this or `email`.",
+            "examples": [
+              "user_2abc"
+            ]
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email",
+            "description": "A pending invitation's email address. Set this or `user_id`.",
+            "examples": [
+              "teammate@example.com"
+            ]
+          },
+          "project_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Project Id",
+            "description": "The project to grant the role on. Omit it to grant the role on the organization.",
+            "examples": [
+              "9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "viewer_v2"
+            ],
+            "title": "Role",
+            "description": "The role to grant.",
+            "examples": [
+              "viewer_v2"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "GrantCreateRequest",
+        "description": "Grant a member a role on the organization or one of its projects."
+      },
+      "GrantQueryResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Grant"
+            },
+            "type": "array",
+            "title": "Items",
+            "description": "The list of items."
+          },
+          "next_page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Page Token",
+            "description": "A token, which can be sent as page_token to retrieve the next page. If this field is omitted, there are no subsequent pages."
+          },
+          "total_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Size",
+            "description": "The total number of items available. This is only populated when specifically requested. The value may be an estimate and can be used for display purposes only."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "GrantQueryResponse",
+        "description": "A page of an organization's grants, newest first."
+      },
+      "GrantUpdateRequest": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "viewer_v2"
+            ],
+            "title": "Role",
+            "description": "The new role.",
+            "examples": [
+              "admin"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "GrantUpdateRequest",
+        "description": "Change the role a grant holds."
       },
       "GroundedChar": {
         "properties": {
@@ -39014,6 +39915,28 @@
         ],
         "title": "InputMessage",
         "description": "This is distinct from a ChatMessage because this schema is enforced by the AI Chat library used in the frontend"
+      },
+      "InvitePrincipal": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "invite",
+            "title": "Type",
+            "description": "Always `invite`.",
+            "default": "invite"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email",
+            "description": "The email address the invitation was sent to."
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "InvitePrincipal",
+        "description": "A pending invitation that holds a grant until someone accepts it."
       },
       "JobMetadata": {
         "properties": {
@@ -42185,6 +43108,74 @@
         ],
         "title": "MarkdownResultPage"
       },
+      "MemberAccessRequest": {
+        "properties": {
+          "organization_role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "admin",
+                  "viewer_v2"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Role",
+            "description": "The member's role on the organization, which covers its projects as the role allows. Omit it to give project roles only.",
+            "examples": [
+              "viewer_v2"
+            ]
+          },
+          "project_roles": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectRoleAssignment"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Project Roles",
+            "description": "The member's role on each project, beside any organization role.",
+            "examples": [
+              [
+                {
+                  "project_id": "9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d",
+                  "role": "admin"
+                }
+              ]
+            ]
+          }
+        },
+        "type": "object",
+        "title": "MemberAccessRequest",
+        "description": "Every role a member holds in an organization. It replaces the roles they hold now."
+      },
+      "MemberAccessResponse": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "description": "The member's user ID."
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/components/schemas/Grant"
+            },
+            "type": "array",
+            "maxItems": 1001,
+            "title": "Grants",
+            "description": "The member's grants, newest first: one per role in the request, so at most 1001."
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "grants"
+        ],
+        "title": "MemberAccessResponse",
+        "description": "The grants a member holds in an organization after their access was set."
+      },
       "MessageAnnotation": {
         "properties": {
           "type": {
@@ -42998,6 +43989,28 @@
         "title": "OrganizationResponse",
         "description": "API response schema for an organization."
       },
+      "OrganizationScope": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "organization",
+            "title": "Type",
+            "description": "Always `organization`.",
+            "default": "organization"
+          },
+          "organization_id": {
+            "type": "string",
+            "title": "Organization Id",
+            "description": "The organization's ID."
+          }
+        },
+        "type": "object",
+        "required": [
+          "organization_id"
+        ],
+        "title": "OrganizationScope",
+        "description": "A grant held on an organization, which covers its projects as its role allows."
+      },
       "PGVectorDistanceMethod": {
         "type": "string",
         "enum": [
@@ -43770,8 +44783,8 @@
                 "type": "string",
                 "enum": [
                   "latest",
+                  "2026-12-15",
                   "2026-12-14",
-                  "2026-12-07",
                   "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
@@ -43781,7 +44794,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-15`\n- `agentic`: `2026-12-15`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -44106,8 +45119,8 @@
                 "type": "string",
                 "enum": [
                   "latest",
+                  "2026-12-15",
                   "2026-12-14",
-                  "2026-12-07",
                   "2026-11-30"
                 ],
                 "x-enum-order-preserved": true
@@ -44117,7 +45130,7 @@
               }
             ],
             "title": "Version",
-            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-07`\n- `agentic`: `2026-12-07`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
+            "description": "Version for the selected tier. Use `latest`, or pin one of that tier's dated versions.\n\nCurrent `latest` by tier:\n- `fast`: `2026-11-30`\n- `cost_effective`: `2026-12-15`\n- `agentic`: `2026-12-15`\n- `agentic_plus`: `2026-12-14`\n\nFull list: `GET /api/v2/parse/versions`."
           },
           "client_name": {
             "anyOf": [
@@ -44234,6 +45247,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-15",
                 "2026-12-10",
                 "2026-12-07",
                 "2026-12-01",
@@ -44270,6 +45284,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-15",
                 "2026-12-10",
                 "2026-12-07",
                 "2026-12-01",
@@ -44813,6 +45828,17 @@
             ],
             "title": "Status",
             "description": "Status of the pipeline."
+          },
+          "deletion_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PipelineDeletionStatusV1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current deletion progress, or null if no details are available."
           },
           "metadata_config": {
             "anyOf": [
@@ -45374,6 +46400,80 @@
         "type": "object",
         "title": "PipelineDataSourceUpdate",
         "description": "Schema for updating an association between a data source and a pipeline."
+      },
+      "PipelineDeletionStatus": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "DELETING",
+              "RETRYING",
+              "FAILED"
+            ],
+            "title": "State",
+            "description": "Deletion is in progress, retrying automatically, or blocked."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "STORE_ACCESS",
+                  "STORE_CONNECTION",
+                  "UNKNOWN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why deletion stopped, or null while deletion is in progress."
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "PipelineDeletionStatus",
+        "description": "Progress of the current deletion while the pipeline still exists."
+      },
+      "PipelineDeletionStatusV1": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "DELETING",
+              "RETRYING",
+              "FAILED"
+            ],
+            "title": "State",
+            "description": "Deletion is in progress, retrying automatically, or blocked."
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "STORE_ACCESS",
+                  "STORE_CONNECTION",
+                  "UNKNOWN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Why deletion stopped, or null while deletion is in progress."
+          }
+        },
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "PipelineDeletionStatusV1",
+        "description": "Progress of the current deletion while the pipeline still exists."
       },
       "PipelineFile": {
         "properties": {
@@ -46326,6 +47426,17 @@
             "title": "Status",
             "description": "Status of the pipeline."
           },
+          "deletion_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PipelineDeletionStatusV1"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current deletion progress, or null if no details are available."
+          },
           "metadata_config": {
             "anyOf": [
               {
@@ -46529,6 +47640,17 @@
             ],
             "title": "Status",
             "description": "The pipeline's current status."
+          },
+          "deletion_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PipelineDeletionStatus"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Current deletion progress, or null if no details are available."
           }
         },
         "type": "object",
@@ -47228,6 +48350,60 @@
         "title": "ProjectResponse",
         "description": "API response schema for a project."
       },
+      "ProjectRoleAssignment": {
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Project Id",
+            "description": "The project's ID.",
+            "examples": [
+              "9b1f2c3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "viewer_v2"
+            ],
+            "title": "Role",
+            "description": "The role on that project.",
+            "examples": [
+              "viewer_v2"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id",
+          "role"
+        ],
+        "title": "ProjectRoleAssignment",
+        "description": "A member's role on one project."
+      },
+      "ProjectScope": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "project",
+            "title": "Type",
+            "description": "Always `project`.",
+            "default": "project"
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id",
+            "description": "The project's ID."
+          }
+        },
+        "type": "object",
+        "required": [
+          "project_id"
+        ],
+        "title": "ProjectScope",
+        "description": "A grant held on one project."
+      },
       "PublicModelName": {
         "type": "string",
         "enum": [
@@ -47338,6 +48514,35 @@
           "node_id"
         ],
         "title": "RelatedNodeInfo"
+      },
+      "RequiredWhenRuleTemplate": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "required_when",
+            "title": "Type"
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "pattern": "^/",
+            "title": "Field",
+            "description": "The field that must have a value. In a list, every item's value is checked."
+          },
+          "when": {
+            "$ref": "#/components/schemas/RuleCondition"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "field",
+          "when"
+        ],
+        "title": "RequiredWhenRuleTemplate",
+        "description": "A field that must have a value wherever a condition holds."
       },
       "RerankConfig": {
         "properties": {
@@ -48278,6 +49483,123 @@
         ],
         "title": "RevisionTargetSpan",
         "description": "One contiguous target span linked to a document revision."
+      },
+      "RoleDefinition": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "viewer",
+              "viewer_v2",
+              "agent_viewer"
+            ],
+            "title": "Name",
+            "description": "The role's name."
+          },
+          "scope_type": {
+            "type": "string",
+            "enum": [
+              "organization",
+              "project"
+            ],
+            "title": "Scope Type",
+            "description": "Whether the role is held on an organization or a project."
+          },
+          "permissions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "project:read",
+                "project:write",
+                "project:create",
+                "project:api_key:manage",
+                "project:extract:manage",
+                "project:job:write",
+                "org:read",
+                "org:write",
+                "org:member:manage",
+                "token_vault_app:manage"
+              ]
+            },
+            "type": "array",
+            "title": "Permissions",
+            "description": "What a holder of this role may do at this scope."
+          },
+          "assignable": {
+            "type": "boolean",
+            "title": "Assignable",
+            "description": "Whether new grants may use this role. Older roles are reported but not assignable."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "scope_type",
+          "permissions",
+          "assignable"
+        ],
+        "title": "RoleDefinition",
+        "description": "A role a grant can hold at one scope, and what it allows."
+      },
+      "RuleCondition": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "pattern": "^/",
+            "title": "Field",
+            "description": "The field the condition reads."
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "equals",
+              "not_equals",
+              "is_empty",
+              "is_not_empty"
+            ],
+            "title": "Operator",
+            "description": "equals and not_equals compare with values: numbers by value, text ignoring case and surrounding spaces. An empty field equals none of them. is_empty and is_not_empty take no values.",
+            "default": "equals"
+          },
+          "values": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200,
+                  "minLength": 1
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Values",
+            "examples": [
+              [
+                "denied"
+              ]
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "field"
+        ],
+        "title": "RuleCondition",
+        "description": "When a ``required_when`` template applies: a field compared with listed values."
       },
       "SearchRequest": {
         "properties": {
@@ -50301,6 +51623,53 @@
         "title": "StructuredResultPage",
         "description": "Successfully parsed page in structured items output."
       },
+      "SumRuleTemplate": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "sum",
+            "title": "Type"
+          },
+          "addends": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 2,
+              "pattern": "^/",
+              "description": "JSON Pointer to a schema field, such as /check_amount. Use * for every item of a list, such as /claims/*/paid_amount."
+            },
+            "type": "array",
+            "maxItems": 19,
+            "minItems": 1,
+            "title": "Addends",
+            "description": "Fields to add up. A field in a list, such as /items/*/amount, adds every item."
+          },
+          "total": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "pattern": "^/",
+            "title": "Total",
+            "description": "The field they add up to: one value, outside any list."
+          },
+          "tolerance": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Tolerance",
+            "description": "How far the sum may be from the total, such as 0.01 for a cent.",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "addends",
+          "total"
+        ],
+        "title": "SumRuleTemplate",
+        "description": "Values that add up to a total: line items to an invoice total, or a subtotal and tax."
+      },
       "SupportedLLMModelNames": {
         "type": "string",
         "enum": [
@@ -51369,6 +52738,40 @@
         ],
         "title": "UserInputEvent"
       },
+      "UserPrincipal": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "user",
+            "title": "Type",
+            "description": "Always `user`.",
+            "default": "user"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "description": "The user's ID."
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email",
+            "description": "The user's email address, when known."
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "title": "UserPrincipal",
+        "description": "A user who holds a grant."
+      },
       "ValidationError": {
         "properties": {
           "loc": {
@@ -51408,6 +52811,211 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "ValidationFailure": {
+        "properties": {
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path",
+            "description": "JSON Pointer to the value, such as /claims/2/paid_amount; absent when the code named none inside the rule's fields."
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "What's wrong, quoting the values the rule read."
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ValidationFailure",
+        "description": "One thing a rule found wrong."
+      },
+      "ValidationRule": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Name shown with the rule's result. Unique within the configuration.",
+            "examples": [
+              "Claim payments add up to the check"
+            ]
+          },
+          "instructions": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Instructions",
+            "description": "What the rule checks, in markdown. Compile turns it into code.",
+            "examples": [
+              "The claims' paid amounts add up to the check amount, to the cent."
+            ]
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 20000,
+            "minLength": 1,
+            "title": "Code",
+            "description": "Python defining check(result), run in a sandbox after extraction with no file, network or environment access. result holds only the rule's fields. Return a list of failures, each fail(message, path) or text, and an empty list when the rule passes; return skip(reason) when it can't be checked.",
+            "examples": [
+              "def check(result):\n    total = result.get(\"check_amount\")\n    paid = [claim.get(\"paid_amount\") for claim in result.get(\"claims\") or []]\n    if total is None or None in paid:\n        return skip(\"an amount is missing\")\n    added = sum(paid)\n    if abs(added - total) > 0.005:\n        return [fail(f\"claims add up to {added:,.2f}; the check is {total:,.2f}\",\n                     pointer(\"check_amount\"))]\n    return []\n"
+            ]
+          },
+          "fields": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 2,
+              "pattern": "^/",
+              "description": "JSON Pointer to a schema field, such as /check_amount. Use * for every item of a list, such as /claims/*/paid_amount."
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Fields",
+            "description": "Fields the code reads. Saving checks each is in the schema.",
+            "examples": [
+              [
+                "/check_amount",
+                "/claims/*/paid_amount"
+              ]
+            ]
+          },
+          "template": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/SumRuleTemplate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RequiredWhenRuleTemplate"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FormatRuleTemplate"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "type",
+                  "mapping": {
+                    "format": "#/components/schemas/FormatRuleTemplate",
+                    "required_when": "#/components/schemas/RequiredWhenRuleTemplate",
+                    "sum": "#/components/schemas/SumRuleTemplate"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Template",
+            "description": "The builder check the rule was made from: sum, required_when or format. Saving a new or edited rule that has one replaces its instructions, code and fields with what the template renders; render returns them ahead of a save. A rule saved back unchanged keeps its code."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "instructions",
+          "code",
+          "fields"
+        ],
+        "title": "ValidationRule",
+        "description": "A rule in the customer's words, and the code that checks it.\n\nA rule that fails or is skipped leaves the job's validation failed or incomplete, and under\na review policy that flags on rules, flags the fields it reads."
+      },
+      "ValidationRuleResult": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The rule's name."
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome",
+            "description": "pass, fail, or skipped. A rule is skipped when its code says it can't decide, or when the code fails or runs out of time; message says why.",
+            "examples": [
+              "fail"
+            ]
+          },
+          "fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fields",
+            "description": "Fields the rule read."
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message",
+            "description": "What failed or why the rule was skipped, quoting the values it read.",
+            "examples": [
+              "claims add up to 1,180.00; the check is 1,200.00"
+            ]
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationFailure"
+            },
+            "type": "array",
+            "title": "Failures",
+            "description": "The first failures the rule found."
+          },
+          "failure_count": {
+            "type": "integer",
+            "title": "Failure Count",
+            "description": "How many failures the rule found, including any failures leaves out.",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "outcome",
+          "fields"
+        ],
+        "title": "ValidationRuleResult",
+        "description": "One rule's result on a job."
+      },
+      "ValidationRules": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "description": "Whether jobs run the rules. Off keeps them saved without running them; saving still checks each against data_schema.",
+            "default": true
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationRule"
+            },
+            "type": "array",
+            "title": "Rules",
+            "description": "The rules, in the order results list them."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ValidationRules",
+        "description": "A configuration's validation rules, and whether its jobs run them."
       },
       "ValueFilter": {
         "properties": {
