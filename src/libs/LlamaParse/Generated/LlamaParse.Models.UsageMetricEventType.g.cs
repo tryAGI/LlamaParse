@@ -140,6 +140,18 @@ namespace LlamaParse
         ///
         /// </summary>
         StoredFileMb,
+        /// <summary>
+        ///
+        /// </summary>
+        SynthDataAnchorTemplates,
+        /// <summary>
+        ///
+        /// </summary>
+        SynthDataDesignVariants,
+        /// <summary>
+        ///
+        /// </summary>
+        SynthDataPagesGenerated,
     }
 
     /// <summary>
@@ -187,6 +199,9 @@ namespace LlamaParse
                 UsageMetricEventType.SpreadsheetRegionsExtracted => "spreadsheet_regions_extracted",
                 UsageMetricEventType.StoredFileCount => "stored_file_count",
                 UsageMetricEventType.StoredFileMb => "stored_file_mb",
+                UsageMetricEventType.SynthDataAnchorTemplates => "synth_data_anchor_templates",
+                UsageMetricEventType.SynthDataDesignVariants => "synth_data_design_variants",
+                UsageMetricEventType.SynthDataPagesGenerated => "synth_data_pages_generated",
                 _ => throw new global::System.ArgumentOutOfRangeException(nameof(value), value, null),
             };
         }
@@ -230,6 +245,9 @@ namespace LlamaParse
                 "spreadsheet_regions_extracted" => UsageMetricEventType.SpreadsheetRegionsExtracted,
                 "stored_file_count" => UsageMetricEventType.StoredFileCount,
                 "stored_file_mb" => UsageMetricEventType.StoredFileMb,
+                "synth_data_anchor_templates" => UsageMetricEventType.SynthDataAnchorTemplates,
+                "synth_data_design_variants" => UsageMetricEventType.SynthDataDesignVariants,
+                "synth_data_pages_generated" => UsageMetricEventType.SynthDataPagesGenerated,
                 _ => null,
             };
         }

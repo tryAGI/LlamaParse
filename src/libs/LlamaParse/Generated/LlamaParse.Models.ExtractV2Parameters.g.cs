@@ -104,6 +104,12 @@ namespace LlamaParse
         public global::System.Collections.Generic.IList<string>? SheetNames { get; set; }
 
         /// <summary>
+        /// The most Extract credits a Max effort job may bill per page, page price included. Requires effort 'max' on agentic_plus.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("max_credits_per_page")]
+        public int? MaxCreditsPerPage { get; set; }
+
+        /// <summary>
         /// Parse tier to use before extraction. Defaults to the extract tier if not specified. Turbo extract does not support parse configuration or produce a parse output; use another tier if your workflow requires parsed text.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("parse_tier")]
@@ -181,6 +187,9 @@ namespace LlamaParse
         /// <param name="sheetNames">
         /// Optional worksheet names to extract when spreadsheet_mode is on. Overrides target_pages for spreadsheets; omit to extract every sheet. Names are matched exactly (case-sensitive) — pass them as a list, e.g. ["Sheet 1", "My Sheet"].
         /// </param>
+        /// <param name="maxCreditsPerPage">
+        /// The most Extract credits a Max effort job may bill per page, page price included. Requires effort 'max' on agentic_plus.
+        /// </param>
         /// <param name="parseTier">
         /// Parse tier to use before extraction. Defaults to the extract tier if not specified. Turbo extract does not support parse configuration or produce a parse output; use another tier if your workflow requires parsed text.
         /// </param>
@@ -208,6 +217,7 @@ namespace LlamaParse
             bool? advancedCitations,
             bool? spreadsheetMode,
             global::System.Collections.Generic.IList<string>? sheetNames,
+            int? maxCreditsPerPage,
             global::LlamaParse.ExtractV2ParametersParseTier? parseTier,
             string? parseConfigId,
             string productType = "extract_v2")
@@ -226,6 +236,7 @@ namespace LlamaParse
             this.AdvancedCitations = advancedCitations;
             this.SpreadsheetMode = spreadsheetMode;
             this.SheetNames = sheetNames;
+            this.MaxCreditsPerPage = maxCreditsPerPage;
             this.ParseTier = parseTier;
             this.ParseConfigId = parseConfigId;
             this.ProductType = productType;

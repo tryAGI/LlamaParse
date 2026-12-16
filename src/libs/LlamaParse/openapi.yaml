@@ -18661,6 +18661,35 @@
               }
             }
           }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "configuration",
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "contentMediaType": "application/octet-stream",
+                    "title": "File",
+                    "description": "The file to upload and parse."
+                  },
+                  "configuration": {
+                    "type": "string",
+                    "title": "Configuration",
+                    "description": "JSON-serialized parse configuration. Accepts the same options as `POST /api/v2/parse`, except `file_id` and `source_url`.",
+                    "example": "{\"tier\": \"agentic\", \"version\": \"latest\"}"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -32471,6 +32500,23 @@
               ]
             ]
           },
+          "max_credits_per_page": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 50.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits Per Page",
+            "description": "The most Extract credits a Max effort job may bill per page, page price included. Requires effort 'max' on agentic_plus.",
+            "examples": [
+              300
+            ]
+          },
           "parse_tier": {
             "anyOf": [
               {
@@ -34960,6 +35006,23 @@
                 "Sheet 1",
                 "Q4 Summary"
               ]
+            ]
+          },
+          "max_credits_per_page": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 50.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Credits Per Page",
+            "description": "The most Extract credits a Max effort job may bill per page, page price included. Requires effort 'max' on agentic_plus.",
+            "examples": [
+              300
             ]
           },
           "parse_tier": {
@@ -44171,6 +44234,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-10",
                 "2026-12-07",
                 "2026-12-01",
                 "2026-11-30",
@@ -44206,6 +44270,7 @@
             "items": {
               "type": "string",
               "enum": [
+                "2026-12-10",
                 "2026-12-07",
                 "2026-12-01",
                 "2026-11-30",
@@ -51087,6 +51152,9 @@
               "directory_pages_exported",
               "chat_message_sent",
               "index_retrieve_query",
+              "synth_data_anchor_templates",
+              "synth_data_design_variants",
+              "synth_data_pages_generated",
               "extraction_num_pages_parsed"
             ],
             "title": "Event Type",
