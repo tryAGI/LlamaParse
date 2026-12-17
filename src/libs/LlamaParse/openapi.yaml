@@ -17310,7 +17310,7 @@
           "Configurations"
         ],
         "summary": "Delete Configuration",
-        "description": "Delete a product configuration.",
+        "description": "Delete a product configuration.\n\nReturns 409 and deletes nothing while the configuration is in use; the response lists what uses it.",
         "operationId": "delete_configuration_api_v1_beta_configurations__config_id__delete",
         "security": [
           {
@@ -17381,6 +17381,16 @@
         "responses": {
           "204": {
             "description": "Successful Response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigurationInUseResponse"
+                }
+              }
+            },
+            "description": "Conflict"
           },
           "422": {
             "description": "Validation Error",
@@ -30614,6 +30624,43 @@
         "title": "ConfigurationCreateRequest",
         "description": "Request body for creating a product configuration."
       },
+      "ConfigurationInUseDetail": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "The resources that use the configuration, and what to do."
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationReference"
+            },
+            "type": "array",
+            "title": "References",
+            "description": "Resources that use a version of the configuration."
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "references"
+        ],
+        "title": "ConfigurationInUseDetail",
+        "description": "Why a configuration could not be deleted, and what still uses it."
+      },
+      "ConfigurationInUseResponse": {
+        "properties": {
+          "detail": {
+            "$ref": "#/components/schemas/ConfigurationInUseDetail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ConfigurationInUseResponse",
+        "description": "Body of the 409 returned when a configuration is still in use."
+      },
       "ConfigurationQueryResponse": {
         "properties": {
           "items": {
@@ -30655,6 +30702,64 @@
         ],
         "title": "ConfigurationQueryResponse",
         "description": "Paginated list of product configurations."
+      },
+      "ConfigurationReference": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sync_config",
+              "batch",
+              "configuration"
+            ],
+            "title": "Kind",
+            "description": "A directory sync, an in-progress batch, or another saved configuration."
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "ID of the resource."
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Name of the resource; null for a batch, or an index or sync whose source directory was deleted."
+          },
+          "product_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "split_v1",
+                  "extract_v2",
+                  "classify_v2",
+                  "parse_v2",
+                  "spreadsheet_v1",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Type",
+            "description": "Product type, when the resource is a configuration."
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "ConfigurationReference",
+        "description": "A resource that uses a version of a configuration."
       },
       "ConfigurationResponse": {
         "properties": {
@@ -40584,7 +40689,7 @@
               }
             ],
             "title": "Inline Images",
-            "description": "Embed images directly in markdown as base64 data URIs instead of extracting them as separate files. Useful for self-contained markdown output"
+            "description": "Include Markdown image tags that reference the saved image files. The files are saved as `layout` images; get their download URLs with `expand=images_content_metadata`"
           }
         },
         "additionalProperties": false,
@@ -42746,7 +42851,7 @@
               }
             ],
             "title": "Base In Seconds",
-            "description": "Base timeout for the job in seconds (max 7200 = 2 hours). This is the minimum time allowed regardless of document size"
+            "description": "Base timeout for the job in seconds (max 7200 = 2 hours). This is the minimum time allowed regardless of document size. A value below 120 is treated as 120"
           },
           "extra_time_per_page_in_seconds": {
             "anyOf": [
@@ -42760,7 +42865,7 @@
               }
             ],
             "title": "Extra Time Per Page In Seconds",
-            "description": "Additional timeout per page in seconds (max 300 = 5 minutes). Total timeout = base + (this value × page count)"
+            "description": "Additional timeout per page in seconds (max 300 = 5 minutes). Total timeout = base + (this value × page count). Applies only when base_in_seconds is set"
           }
         },
         "additionalProperties": false,
