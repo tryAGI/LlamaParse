@@ -77,9 +77,15 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.UntypedParameters))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationCreateRequestParametersDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationCreateRequestParametersDiscriminatorProductType), TypeInfoPropertyName = "ConfigurationCreateRequestParametersDiscriminatorProductType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationInUseDetail))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ConfigurationReference>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationReference))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationInUseResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationQueryResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::LlamaParse.ConfigurationResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationReferenceKind), TypeInfoPropertyName = "ConfigurationReferenceKind2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationReferenceProductType), TypeInfoPropertyName = "ConfigurationReferenceProductType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationResponseProductType), TypeInfoPropertyName = "ConfigurationResponseProductType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Parameters), TypeInfoPropertyName = "Parameters2_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationResponseParametersDiscriminator))]
@@ -273,6 +279,8 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurableDataSinkNames?), TypeInfoPropertyName = "NullableConfigurableDataSinkNames2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Parameters2?), TypeInfoPropertyName = "NullableParameters22")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationCreateRequestParametersDiscriminatorProductType?), TypeInfoPropertyName = "NullableConfigurationCreateRequestParametersDiscriminatorProductType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationReferenceKind?), TypeInfoPropertyName = "NullableConfigurationReferenceKind2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationReferenceProductType?), TypeInfoPropertyName = "NullableConfigurationReferenceProductType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationResponseProductType?), TypeInfoPropertyName = "NullableConfigurationResponseProductType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.Parameters?), TypeInfoPropertyName = "NullableParameters2_3")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.ConfigurationResponseParametersDiscriminatorProductType?), TypeInfoPropertyName = "NullableConfigurationResponseParametersDiscriminatorProductType2")]
@@ -343,6 +351,7 @@ namespace LlamaParse
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ParserLanguages>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ClassifyV2Rule>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<int>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ConfigurationReference>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.ConfigurationResponse>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::LlamaParse.DataSink>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::LlamaParse.AnyOf<object, global::System.Collections.Generic.List<object>, string, int?, double?, bool?>))]
@@ -582,6 +591,14 @@ namespace LlamaParse
                     || typeToConvert == typeof(global::LlamaParse.ConfigurationCreateRequestParametersDiscriminatorProductType)
 
                     || typeToConvert == typeof(global::LlamaParse.ConfigurationCreateRequestParametersDiscriminatorProductType?)
+
+                    || typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceKind)
+
+                    || typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceKind?)
+
+                    || typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceProductType)
+
+                    || typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceProductType?)
 
                     || typeToConvert == typeof(global::LlamaParse.ConfigurationResponseProductType)
 
@@ -862,6 +879,26 @@ namespace LlamaParse
                 if (typeToConvert == typeof(global::LlamaParse.ConfigurationCreateRequestParametersDiscriminatorProductType?))
                 {
                     return new global::LlamaParse.JsonConverters.ConfigurationCreateRequestParametersDiscriminatorProductTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceKind))
+                {
+                    return new global::LlamaParse.JsonConverters.ConfigurationReferenceKindJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceKind?))
+                {
+                    return new global::LlamaParse.JsonConverters.ConfigurationReferenceKindNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceProductType))
+                {
+                    return new global::LlamaParse.JsonConverters.ConfigurationReferenceProductTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::LlamaParse.ConfigurationReferenceProductType?))
+                {
+                    return new global::LlamaParse.JsonConverters.ConfigurationReferenceProductTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::LlamaParse.ConfigurationResponseProductType))

@@ -6,7 +6,8 @@ namespace LlamaParse
     {
         /// <summary>
         /// Delete Configuration<br/>
-        /// Delete a product configuration.
+        /// Delete a product configuration.<br/>
+        /// Returns 409 and deletes nothing while the configuration is in use; the response lists what uses it.
         /// </summary>
         /// <param name="configId"></param>
         /// <param name="projectId"></param>
@@ -24,7 +25,8 @@ namespace LlamaParse
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete Configuration<br/>
-        /// Delete a product configuration.
+        /// Delete a product configuration.<br/>
+        /// Returns 409 and deletes nothing while the configuration is in use; the response lists what uses it.
         /// </summary>
         /// <param name="configId"></param>
         /// <param name="projectId"></param>

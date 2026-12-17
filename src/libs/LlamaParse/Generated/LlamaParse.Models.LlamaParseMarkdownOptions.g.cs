@@ -33,7 +33,7 @@ namespace LlamaParse
         public global::LlamaParse.LlamaParseTables? Tables { get; set; }
 
         /// <summary>
-        /// Embed images directly in markdown as base64 data URIs instead of extracting them as separate files. Useful for self-contained markdown output
+        /// Include Markdown image tags that reference the saved image files. The files are saved as `layout` images; get their download URLs with `expand=images_content_metadata`
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("inline_images")]
         public bool? InlineImages { get; set; }
@@ -60,7 +60,7 @@ namespace LlamaParse
         /// Table formatting options including markdown vs HTML format and merging behavior
         /// </param>
         /// <param name="inlineImages">
-        /// Embed images directly in markdown as base64 data URIs instead of extracting them as separate files. Useful for self-contained markdown output
+        /// Include Markdown image tags that reference the saved image files. The files are saved as `layout` images; get their download URLs with `expand=images_content_metadata`
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
