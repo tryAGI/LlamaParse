@@ -9,6 +9,12 @@ namespace LlamaParse
     public sealed partial class VerifyRequest
     {
         /// <summary>
+        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("transaction_id")]
+        public string? TransactionId { get; set; }
+
+        /// <summary>
         /// IDs of saved webhook configurations to notify for this job.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("webhook_configuration_ids")]
@@ -34,12 +40,6 @@ namespace LlamaParse
         public global::LlamaParse.VerifyConfiguration? Configuration { get; set; }
 
         /// <summary>
-        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("transaction_id")]
-        public string? TransactionId { get; set; }
-
-        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -51,6 +51,9 @@ namespace LlamaParse
         /// <param name="fileInput">
         /// File ID of the document to analyze
         /// </param>
+        /// <param name="transactionId">
+        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
+        /// </param>
         /// <param name="webhookConfigurationIds">
         /// IDs of saved webhook configurations to notify for this job.
         /// </param>
@@ -60,24 +63,21 @@ namespace LlamaParse
         /// <param name="configuration">
         /// Verify configuration (defaults applied when omitted)
         /// </param>
-        /// <param name="transactionId">
-        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public VerifyRequest(
             string fileInput,
+            string? transactionId,
             global::System.Collections.Generic.IList<string>? webhookConfigurationIds,
             global::System.Collections.Generic.IList<global::LlamaParse.WebhookConfiguration>? webhookConfigurations,
-            global::LlamaParse.VerifyConfiguration? configuration,
-            string? transactionId)
+            global::LlamaParse.VerifyConfiguration? configuration)
         {
+            this.TransactionId = transactionId;
             this.WebhookConfigurationIds = webhookConfigurationIds;
             this.WebhookConfigurations = webhookConfigurations;
             this.FileInput = fileInput ?? throw new global::System.ArgumentNullException(nameof(fileInput));
             this.Configuration = configuration;
-            this.TransactionId = transactionId;
         }
 
         /// <summary>

@@ -10,7 +10,7 @@ namespace LlamaParse
         /// Create Classify Job<br/>
         /// Create a classify job.<br/>
         /// Classifies a document against a set of rules. Set `file_input`<br/>
-        /// to a file ID (`dfl-...`) or parse job ID (`pjb-...`), and provide<br/>
+        /// to a file ID (`dfl-...`) or a completed parse job ID (`pjb-...`), and provide<br/>
         /// either inline `configuration` with rules or a `configuration_id`<br/>
         /// referencing a saved preset.<br/>
         /// Each rule has a `type` (the label to assign) and a `description`<br/>
@@ -38,7 +38,7 @@ namespace LlamaParse
         /// Create Classify Job<br/>
         /// Create a classify job.<br/>
         /// Classifies a document against a set of rules. Set `file_input`<br/>
-        /// to a file ID (`dfl-...`) or parse job ID (`pjb-...`), and provide<br/>
+        /// to a file ID (`dfl-...`) or a completed parse job ID (`pjb-...`), and provide<br/>
         /// either inline `configuration` with rules or a `configuration_id`<br/>
         /// referencing a saved preset.<br/>
         /// Each rule has a `type` (the label to assign) and a `description`<br/>
@@ -66,7 +66,7 @@ namespace LlamaParse
         /// Create Classify Job<br/>
         /// Create a classify job.<br/>
         /// Classifies a document against a set of rules. Set `file_input`<br/>
-        /// to a file ID (`dfl-...`) or parse job ID (`pjb-...`), and provide<br/>
+        /// to a file ID (`dfl-...`) or a completed parse job ID (`pjb-...`), and provide<br/>
         /// either inline `configuration` with rules or a `configuration_id`<br/>
         /// referencing a saved preset.<br/>
         /// Each rule has a `type` (the label to assign) and a `description`<br/>
@@ -78,6 +78,9 @@ namespace LlamaParse
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
         /// <param name="session"></param>
+        /// <param name="transactionId">
+        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
+        /// </param>
         /// <param name="webhookConfigurationIds">
         /// IDs of saved webhook configurations to notify for this job.
         /// </param>
@@ -93,9 +96,6 @@ namespace LlamaParse
         /// <param name="fileInput">
         /// File ID or parse job ID to classify
         /// </param>
-        /// <param name="transactionId">
-        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
-        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -103,12 +103,12 @@ namespace LlamaParse
             global::System.Guid? projectId = default,
             global::System.Guid? organizationId = default,
             string? session = default,
+            string? transactionId = default,
             global::System.Collections.Generic.IList<string>? webhookConfigurationIds = default,
             global::System.Collections.Generic.IList<global::LlamaParse.WebhookConfiguration>? webhookConfigurations = default,
             string? configurationId = default,
             global::LlamaParse.ClassifyV2Configuration? configuration = default,
             string? fileInput = default,
-            string? transactionId = default,
             global::LlamaParse.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

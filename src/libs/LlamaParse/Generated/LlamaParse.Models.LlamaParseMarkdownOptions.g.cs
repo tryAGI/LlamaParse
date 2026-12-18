@@ -39,6 +39,18 @@ namespace LlamaParse
         public bool? InlineImages { get; set; }
 
         /// <summary>
+        /// Show transcribed diagrams as Markdown images with their descriptions as alt text
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("diagrams_as_images")]
+        public bool? DiagramsAsImages { get; set; }
+
+        /// <summary>
+        /// Show each chart as a Markdown image of its `layout` crop, with its description as alt text
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("charts_as_images")]
+        public bool? ChartsAsImages { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -62,6 +74,12 @@ namespace LlamaParse
         /// <param name="inlineImages">
         /// Include Markdown image tags that reference the saved image files. The files are saved as `layout` images; get their download URLs with `expand=images_content_metadata`
         /// </param>
+        /// <param name="diagramsAsImages">
+        /// Show transcribed diagrams as Markdown images with their descriptions as alt text
+        /// </param>
+        /// <param name="chartsAsImages">
+        /// Show each chart as a Markdown image of its `layout` crop, with its description as alt text
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -70,13 +88,17 @@ namespace LlamaParse
             bool? annotateRevisions,
             bool? annotateLineNumbers,
             global::LlamaParse.LlamaParseTables? tables,
-            bool? inlineImages)
+            bool? inlineImages,
+            bool? diagramsAsImages,
+            bool? chartsAsImages)
         {
             this.AnnotateLinks = annotateLinks;
             this.AnnotateRevisions = annotateRevisions;
             this.AnnotateLineNumbers = annotateLineNumbers;
             this.Tables = tables;
             this.InlineImages = inlineImages;
+            this.DiagramsAsImages = diagramsAsImages;
+            this.ChartsAsImages = chartsAsImages;
         }
 
         /// <summary>

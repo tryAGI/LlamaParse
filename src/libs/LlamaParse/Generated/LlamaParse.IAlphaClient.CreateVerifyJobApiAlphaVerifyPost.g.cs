@@ -67,6 +67,9 @@ namespace LlamaParse
         /// <param name="projectId"></param>
         /// <param name="organizationId"></param>
         /// <param name="session"></param>
+        /// <param name="transactionId">
+        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
+        /// </param>
         /// <param name="webhookConfigurationIds">
         /// IDs of saved webhook configurations to notify for this job.
         /// </param>
@@ -79,9 +82,6 @@ namespace LlamaParse
         /// <param name="configuration">
         /// Verify configuration (defaults applied when omitted)
         /// </param>
-        /// <param name="transactionId">
-        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
-        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -90,10 +90,10 @@ namespace LlamaParse
             global::System.Guid? projectId = default,
             global::System.Guid? organizationId = default,
             string? session = default,
+            string? transactionId = default,
             global::System.Collections.Generic.IList<string>? webhookConfigurationIds = default,
             global::System.Collections.Generic.IList<global::LlamaParse.WebhookConfiguration>? webhookConfigurations = default,
             global::LlamaParse.VerifyConfiguration? configuration = default,
-            string? transactionId = default,
             global::LlamaParse.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

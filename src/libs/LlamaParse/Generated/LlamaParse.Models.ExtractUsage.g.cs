@@ -5,8 +5,8 @@ namespace LlamaParse
 {
     /// <summary>
     /// Usage recorded against an extract job.<br/>
-    /// A parse job can back several extract jobs, so each of them reports that<br/>
-    /// same parse cost in its total.
+    /// A parse reused from an earlier job is billed once, on that job, so a job<br/>
+    /// that reuses it reports 0 parse credits.
     /// </summary>
     public sealed partial class ExtractUsage
     {
@@ -23,7 +23,7 @@ namespace LlamaParse
         public double? ExtractCredits { get; set; }
 
         /// <summary>
-        /// Credits billed against the parse job backing this extract job
+        /// Credits billed for the parse this job ran; 0 when it reused an earlier job's parse
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("parse_credits")]
         public double? ParseCredits { get; set; }
@@ -44,7 +44,7 @@ namespace LlamaParse
         /// Credits billed for the extraction itself
         /// </param>
         /// <param name="parseCredits">
-        /// Credits billed against the parse job backing this extract job
+        /// Credits billed for the parse this job ran; 0 when it reused an earlier job's parse
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

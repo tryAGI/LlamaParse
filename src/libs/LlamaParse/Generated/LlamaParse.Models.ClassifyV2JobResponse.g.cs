@@ -73,6 +73,12 @@ namespace LlamaParse
         public required global::LlamaParse.ClassifyV2Configuration Configuration { get; set; }
 
         /// <summary>
+        /// Advisory findings about the rules this job uses; empty when none.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("warnings")]
+        public global::System.Collections.Generic.IList<global::LlamaParse.ClassifyConfigurationWarning>? Warnings { get; set; }
+
+        /// <summary>
         /// Classify result — available when status is COMPLETED
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("result")]
@@ -144,6 +150,9 @@ namespace LlamaParse
         /// <param name="updatedAt">
         /// Update datetime
         /// </param>
+        /// <param name="warnings">
+        /// Advisory findings about the rules this job uses; empty when none.
+        /// </param>
         /// <param name="result">
         /// Classify result — available when status is COMPLETED
         /// </param>
@@ -175,6 +184,7 @@ namespace LlamaParse
             global::LlamaParse.ClassifyV2Configuration configuration,
             global::System.DateTime? createdAt,
             global::System.DateTime? updatedAt,
+            global::System.Collections.Generic.IList<global::LlamaParse.ClassifyConfigurationWarning>? warnings,
             global::LlamaParse.ClassifyV2Result? result,
             string? errorMessage,
             string? configurationId,
@@ -191,6 +201,7 @@ namespace LlamaParse
             this.Status = status;
             this.DocumentInputType = documentInputType;
             this.Configuration = configuration ?? throw new global::System.ArgumentNullException(nameof(configuration));
+            this.Warnings = warnings;
             this.Result = result;
             this.ErrorMessage = errorMessage;
             this.ConfigurationId = configurationId;
