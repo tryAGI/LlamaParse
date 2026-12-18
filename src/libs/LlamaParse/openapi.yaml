@@ -19559,7 +19559,7 @@
           "Classify"
         ],
         "summary": "Create Classify Job",
-        "description": "Create a classify job.\n\nClassifies a document against a set of rules. Set `file_input`\nto a file ID (`dfl-...`) or parse job ID (`pjb-...`), and provide\neither inline `configuration` with rules or a `configuration_id`\nreferencing a saved preset.\n\nEach rule has a `type` (the label to assign) and a `description`\n(natural language criteria). The classifier returns the best\nmatching rule with a confidence score.\n\nThe job runs asynchronously. Poll `GET /classify/{job_id}` to\ncheck status and retrieve results.",
+        "description": "Create a classify job.\n\nClassifies a document against a set of rules. Set `file_input`\nto a file ID (`dfl-...`) or a completed parse job ID (`pjb-...`), and provide\neither inline `configuration` with rules or a `configuration_id`\nreferencing a saved preset.\n\nEach rule has a `type` (the label to assign) and a `description`\n(natural language criteria). The classifier returns the best\nmatching rule with a confidence score.\n\nThe job runs asynchronously. Poll `GET /classify/{job_id}` to\ncheck status and retrieve results.",
         "operationId": "create_classify_job_api_v2_classify_post",
         "security": [
           {
@@ -26768,6 +26768,7 @@
         "properties": {
           "upload_file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload File"
           }
@@ -26788,6 +26789,7 @@
           },
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File",
             "description": "The file to run the job on"
@@ -26830,6 +26832,7 @@
             "anyOf": [
               {
                 "type": "string",
+                "format": "binary",
                 "contentMediaType": "application/octet-stream"
               },
               {
@@ -26924,6 +26927,7 @@
           },
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File",
             "description": "The file to upload"
@@ -26954,6 +26958,7 @@
             "anyOf": [
               {
                 "type": "string",
+                "format": "binary",
                 "contentMediaType": "application/octet-stream"
               },
               {
@@ -27556,6 +27561,7 @@
         "properties": {
           "upload_file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Upload File"
           },
@@ -27881,6 +27887,41 @@
         "title": "ChatSessionSummary",
         "description": "Summary of a chat session, including its title and last run metadata."
       },
+      "ClassifyConfigurationWarning": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "catch_all_rule",
+              "near_duplicate_type",
+              "near_duplicate_description"
+            ],
+            "title": "Code",
+            "description": "Rule that produced the warning."
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "What is ambiguous and how to fix it."
+          },
+          "rule_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rule Types",
+            "description": "Types of the classify rules the warning concerns."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "rule_types"
+        ],
+        "title": "ClassifyConfigurationWarning",
+        "description": "Advisory finding about classify rules; the job still runs."
+      },
       "ClassifyUsage": {
         "properties": {
           "credits": {
@@ -27972,6 +28013,22 @@
       },
       "ClassifyV2JobCreateRequest": {
         "properties": {
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id",
+            "description": "Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.",
+            "examples": [
+              "tx-unique-idempotency-key"
+            ]
+          },
           "webhook_configuration_ids": {
             "anyOf": [
               {
@@ -28081,22 +28138,6 @@
             "deprecated": true,
             "examples": [
               "pjb-aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
-            ]
-          },
-          "transaction_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 255
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Transaction Id",
-            "description": "Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.",
-            "examples": [
-              "tx-unique-idempotency-key"
             ]
           }
         },
@@ -28260,6 +28301,14 @@
           "configuration": {
             "$ref": "#/components/schemas/ClassifyV2Configuration",
             "description": "Classify configuration used for this job"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/ClassifyConfigurationWarning"
+            },
+            "type": "array",
+            "title": "Warnings",
+            "description": "Advisory findings about the rules this job uses; empty when none."
           },
           "result": {
             "anyOf": [
@@ -28464,6 +28513,18 @@
             ],
             "title": "Type",
             "description": "Matched rule type, or null if no rule matched"
+          },
+          "truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Truncated",
+            "description": "True if the document was too long to read in full. Null if not recorded."
           }
         },
         "type": "object",
@@ -35109,7 +35170,7 @@
               }
             ],
             "title": "Parse Credits",
-            "description": "Credits billed against the parse job backing this extract job",
+            "description": "Credits billed for the parse this job ran; 0 when it reused an earlier job's parse",
             "examples": [
               30.0
             ]
@@ -35117,7 +35178,7 @@
         },
         "type": "object",
         "title": "ExtractUsage",
-        "description": "Usage recorded against an extract job.\n\nA parse job can back several extract jobs, so each of them reports that\nsame parse cost in its total."
+        "description": "Usage recorded against an extract job.\n\nA parse reused from an earlier job is billed once, on that job, so a job\nthat reuses it reports 0 parse credits."
       },
       "ExtractV2Job": {
         "properties": {
@@ -40690,6 +40751,33 @@
             ],
             "title": "Inline Images",
             "description": "Include Markdown image tags that reference the saved image files. The files are saved as `layout` images; get their download URLs with `expand=images_content_metadata`"
+          },
+          "diagrams_as_images": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagrams As Images",
+            "description": "Show transcribed diagrams as Markdown images with their descriptions as alt text",
+            "examples": [
+              true
+            ]
+          },
+          "charts_as_images": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Charts As Images",
+            "description": "Show each chart as a Markdown image of its `layout` crop, with its description as alt text"
           }
         },
         "additionalProperties": false,
@@ -53723,6 +53811,22 @@
       },
       "VerifyRequest": {
         "properties": {
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id",
+            "description": "Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.",
+            "examples": [
+              "tx-unique-idempotency-key"
+            ]
+          },
           "webhook_configuration_ids": {
             "anyOf": [
               {
@@ -53780,22 +53884,6 @@
               }
             ],
             "description": "Verify configuration (defaults applied when omitted)"
-          },
-          "transaction_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 255
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Transaction Id",
-            "description": "Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.",
-            "examples": [
-              "tx-unique-idempotency-key"
-            ]
           }
         },
         "type": "object",

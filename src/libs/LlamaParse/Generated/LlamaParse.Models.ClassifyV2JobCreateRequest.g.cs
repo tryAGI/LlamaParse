@@ -11,6 +11,12 @@ namespace LlamaParse
     public sealed partial class ClassifyV2JobCreateRequest
     {
         /// <summary>
+        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("transaction_id")]
+        public string? TransactionId { get; set; }
+
+        /// <summary>
         /// IDs of saved webhook configurations to notify for this job.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("webhook_configuration_ids")]
@@ -55,12 +61,6 @@ namespace LlamaParse
         public string? ParseJobId { get; set; }
 
         /// <summary>
-        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
-        /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("transaction_id")]
-        public string? TransactionId { get; set; }
-
-        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -69,6 +69,9 @@ namespace LlamaParse
         /// <summary>
         /// Initializes a new instance of the <see cref="ClassifyV2JobCreateRequest" /> class.
         /// </summary>
+        /// <param name="transactionId">
+        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
+        /// </param>
         /// <param name="webhookConfigurationIds">
         /// IDs of saved webhook configurations to notify for this job.
         /// </param>
@@ -84,26 +87,23 @@ namespace LlamaParse
         /// <param name="fileInput">
         /// File ID or parse job ID to classify
         /// </param>
-        /// <param name="transactionId">
-        /// Idempotency key scoped to the project. Reusing a key returns the original job; the new request body is ignored.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ClassifyV2JobCreateRequest(
+            string? transactionId,
             global::System.Collections.Generic.IList<string>? webhookConfigurationIds,
             global::System.Collections.Generic.IList<global::LlamaParse.WebhookConfiguration>? webhookConfigurations,
             string? configurationId,
             global::LlamaParse.ClassifyV2Configuration? configuration,
-            string? fileInput,
-            string? transactionId)
+            string? fileInput)
         {
+            this.TransactionId = transactionId;
             this.WebhookConfigurationIds = webhookConfigurationIds;
             this.WebhookConfigurations = webhookConfigurations;
             this.ConfigurationId = configurationId;
             this.Configuration = configuration;
             this.FileInput = fileInput;
-            this.TransactionId = transactionId;
         }
 
         /// <summary>

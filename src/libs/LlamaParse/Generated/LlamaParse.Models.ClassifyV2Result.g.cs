@@ -29,6 +29,12 @@ namespace LlamaParse
         public string? Type { get; set; }
 
         /// <summary>
+        /// True if the document was too long to read in full. Null if not recorded.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("truncated")]
+        public bool? Truncated { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -46,17 +52,22 @@ namespace LlamaParse
         /// <param name="type">
         /// Matched rule type, or null if no rule matched
         /// </param>
+        /// <param name="truncated">
+        /// True if the document was too long to read in full. Null if not recorded.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ClassifyV2Result(
             string reasoning,
             double confidence,
-            string? type)
+            string? type,
+            bool? truncated)
         {
             this.Reasoning = reasoning ?? throw new global::System.ArgumentNullException(nameof(reasoning));
             this.Confidence = confidence;
             this.Type = type;
+            this.Truncated = truncated;
         }
 
         /// <summary>
