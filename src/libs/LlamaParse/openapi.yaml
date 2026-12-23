@@ -40486,11 +40486,18 @@
         "description": "Crop box boundaries for processing only a portion of each page.\n\nAll values are ratios from 0 to 1, where (0,0) is the top-left corner and (1,1) is\nthe bottom-right corner. For example, to process only the top half of each page,\nset bottom=0.5 (keeping top=0, left=0, right=1)."
       },
       "LlamaParseFastOptions": {
-        "properties": {},
+        "properties": {
+          "preserve_typographic_punctuation": {
+            "type": "boolean",
+            "title": "Preserve Typographic Punctuation",
+            "description": "Keep curly quotes, dashes and minus signs from the PDF text layer instead of ASCII forms.",
+            "default": false
+          }
+        },
         "additionalProperties": false,
         "type": "object",
         "title": "LlamaParseFastOptions",
-        "description": "Options for fast tier parsing (rule-based, no AI).\n\nFast tier uses deterministic algorithms for text extraction without AI enhancement.\nIt's the fastest and most cost-effective option, best suited for simple documents\nwith standard layouts. Currently has no configurable options but reserved for\nfuture expansion."
+        "description": "Options for fast tier parsing (rule-based, no AI).\n\nFast tier uses deterministic algorithms for text extraction without AI enhancement.\nIt's the fastest and most cost-effective option, best suited for simple documents\nwith standard layouts."
       },
       "LlamaParseHtmlOptions": {
         "properties": {
