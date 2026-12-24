@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace LlamaParse
@@ -18,12 +20,14 @@ namespace LlamaParse
         /// Deprecated. Per-page metadata when extraction_target is per_page.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("page_metadata")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::System.Collections.Generic.IList<object>? PageMetadata { get; set; }
 
         /// <summary>
         /// Deprecated. Per-row metadata when extraction_target is per_table_row.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("row_metadata")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::System.Collections.Generic.IList<object>? RowMetadata { get; set; }
 
         /// <summary>
@@ -38,23 +42,13 @@ namespace LlamaParse
         /// <param name="documentMetadata">
         /// Per-field metadata keyed by field name from your schema. Scalar fields (e.g. `vendor`) map to a FieldMetadataEntry with citation and confidence. Array fields (e.g. `items`) map to a list where each element contains per-sub-field FieldMetadataEntry objects, indexed by array position. Nested objects contain sub-field entries recursively.
         /// </param>
-        /// <param name="pageMetadata">
-        /// Deprecated. Per-page metadata when extraction_target is per_page.
-        /// </param>
-        /// <param name="rowMetadata">
-        /// Deprecated. Per-row metadata when extraction_target is per_table_row.
-        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ExtractedFieldMetadata(
-            object? documentMetadata,
-            global::System.Collections.Generic.IList<object>? pageMetadata,
-            global::System.Collections.Generic.IList<object>? rowMetadata)
+            object? documentMetadata)
         {
             this.DocumentMetadata = documentMetadata;
-            this.PageMetadata = pageMetadata;
-            this.RowMetadata = rowMetadata;
         }
 
         /// <summary>

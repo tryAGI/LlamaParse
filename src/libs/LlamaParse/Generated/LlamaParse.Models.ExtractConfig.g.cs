@@ -50,6 +50,7 @@ namespace LlamaParse
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("multimodal_fast_mode")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public bool? MultimodalFastMode { get; set; }
 
         /// <summary>
@@ -133,10 +134,6 @@ namespace LlamaParse
         /// <param name="priority">
         /// The priority for the request. This field may be ignored or overwritten depending on the organization tier.
         /// </param>
-        /// <param name="extractionTarget">
-        /// Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE or PER_TABLE_ROW.<br/>
-        /// Default Value: PER_DOC
-        /// </param>
         /// <param name="extractionMode">
         /// The extraction mode specified (FAST, BALANCED, MULTIMODAL, PREMIUM).<br/>
         /// Default Value: PREMIUM
@@ -146,10 +143,6 @@ namespace LlamaParse
         /// </param>
         /// <param name="extractModel">
         /// The extract model to use for data extraction. If not provided, uses the default for the extraction mode.
-        /// </param>
-        /// <param name="multimodalFastMode">
-        /// DEPRECATED: Whether to use fast mode for multimodal extraction.<br/>
-        /// Default Value: false
         /// </param>
         /// <param name="systemPrompt">
         /// The system prompt to use for the extraction.
@@ -189,11 +182,9 @@ namespace LlamaParse
 #endif
         public ExtractConfig(
             global::LlamaParse.ExtractConfigPriority? priority,
-            global::LlamaParse.ExtractTarget? extractionTarget,
             global::LlamaParse.ExtractMode? extractionMode,
             global::LlamaParse.PublicModelName? parseModel,
             global::LlamaParse.AnyOf<global::LlamaParse.ExtractModels?, string>? extractModel,
-            bool? multimodalFastMode,
             string? systemPrompt,
             bool? useReasoning,
             bool? citeSources,
@@ -205,11 +196,9 @@ namespace LlamaParse
             string? pageRange)
         {
             this.Priority = priority;
-            this.ExtractionTarget = extractionTarget;
             this.ExtractionMode = extractionMode;
             this.ParseModel = parseModel;
             this.ExtractModel = extractModel;
-            this.MultimodalFastMode = multimodalFastMode;
             this.SystemPrompt = systemPrompt;
             this.UseReasoning = useReasoning;
             this.CiteSources = citeSources;

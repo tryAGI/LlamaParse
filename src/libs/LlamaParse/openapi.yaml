@@ -32917,7 +32917,8 @@
           "extraction_target": {
             "$ref": "#/components/schemas/ExtractTarget",
             "description": "Deprecated. Define repeating items as an array in data_schema instead of using PER_PAGE or PER_TABLE_ROW.",
-            "default": "PER_DOC"
+            "default": "PER_DOC",
+            "deprecated": true
           },
           "extraction_mode": {
             "$ref": "#/components/schemas/ExtractMode",
@@ -32954,7 +32955,8 @@
             "type": "boolean",
             "title": "Multimodal Fast Mode",
             "description": "DEPRECATED: Whether to use fast mode for multimodal extraction.",
-            "default": false
+            "default": false,
+            "deprecated": true
           },
           "system_prompt": {
             "anyOf": [
@@ -33168,7 +33170,8 @@
             ],
             "title": "Extraction Target",
             "description": "Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.",
-            "default": "per_doc"
+            "default": "per_doc",
+            "deprecated": true
           },
           "system_prompt": {
             "anyOf": [
@@ -35695,7 +35698,8 @@
             ],
             "title": "Extraction Target",
             "description": "Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.",
-            "default": "per_doc"
+            "default": "per_doc",
+            "deprecated": true
           },
           "system_prompt": {
             "anyOf": [
@@ -36233,7 +36237,8 @@
               }
             ],
             "title": "Page Metadata",
-            "description": "Deprecated. Per-page metadata when extraction_target is per_page."
+            "description": "Deprecated. Per-page metadata when extraction_target is per_page.",
+            "deprecated": true
           },
           "row_metadata": {
             "anyOf": [
@@ -36275,7 +36280,8 @@
               }
             ],
             "title": "Row Metadata",
-            "description": "Deprecated. Per-row metadata when extraction_target is per_table_row."
+            "description": "Deprecated. Per-row metadata when extraction_target is per_table_row.",
+            "deprecated": true
           }
         },
         "type": "object",
@@ -44044,7 +44050,8 @@
           "parse_plan_level": {
             "$ref": "#/components/schemas/ParsePlanLevel",
             "description": "[Deprecated] Whether the organization is a Parse Premium customer.",
-            "default": "DEFAULT"
+            "default": "DEFAULT",
+            "deprecated": true
           },
           "stripe_customer_id": {
             "anyOf": [
@@ -51191,13 +51198,15 @@
             "type": "boolean",
             "title": "Generate Additional Metadata",
             "description": "Deprecated: controlled by `tier`. Whether to generate additional metadata (title, description) for each extracted region. Honored only on `agentic`.",
-            "default": true
+            "default": true,
+            "deprecated": true
           },
           "use_experimental_processing": {
             "type": "boolean",
             "title": "Use Experimental Processing",
             "description": "Deprecated: controlled by `tier`. Enables experimental processing. Honored only on `agentic`.",
-            "default": false
+            "default": false,
+            "deprecated": true
           },
           "flatten_hierarchical_tables": {
             "type": "boolean",
@@ -51213,7 +51222,8 @@
             ],
             "title": "Table Merge Sensitivity",
             "description": "Deprecated: controlled by `tier`. Influences how likely similar-looking regions are merged into a single table. Honored only on `agentic`.",
-            "default": "strong"
+            "default": "strong",
+            "deprecated": true
           },
           "specialization": {
             "anyOf": [
@@ -51225,7 +51235,8 @@
               }
             ],
             "title": "Specialization",
-            "description": "Deprecated: controlled by `tier`. Optional specialization mode for domain-specific extraction. Supported values: 'financial-standard', 'financial-enhanced', 'financial-precise'. Default None uses the general-purpose pipeline. Honored only on `agentic`."
+            "description": "Deprecated: controlled by `tier`. Optional specialization mode for domain-specific extraction. Supported values: 'financial-standard', 'financial-enhanced', 'financial-precise'. Default None uses the general-purpose pipeline. Honored only on `agentic`.",
+            "deprecated": true
           },
           "product_type": {
             "type": "string",
