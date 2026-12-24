@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace LlamaParse
@@ -61,6 +63,7 @@ namespace LlamaParse
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("extraction_target")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LlamaParse.JsonConverters.ExtractConfigurationExtractionTargetJsonConverter))]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::LlamaParse.ExtractConfigurationExtractionTarget? ExtractionTarget { get; set; }
 
         /// <summary>
@@ -154,10 +157,6 @@ namespace LlamaParse
         /// Disable reuse and storage of Extract results<br/>
         /// Default Value: false
         /// </param>
-        /// <param name="extractionTarget">
-        /// Deprecated. Define repeating items as an array in data_schema instead of using per_page or per_table_row.<br/>
-        /// Default Value: per_doc
-        /// </param>
         /// <param name="systemPrompt">
         /// Custom system prompt to guide extraction behavior
         /// </param>
@@ -200,7 +199,6 @@ namespace LlamaParse
             global::LlamaParse.ExtractConfigurationTier? tier,
             string? version,
             bool? disableCache,
-            global::LlamaParse.ExtractConfigurationExtractionTarget? extractionTarget,
             string? systemPrompt,
             bool? citeSources,
             bool? confidenceScores,
@@ -218,7 +216,6 @@ namespace LlamaParse
             this.Version = version;
             this.DisableCache = disableCache;
             this.DataSchema = dataSchema ?? throw new global::System.ArgumentNullException(nameof(dataSchema));
-            this.ExtractionTarget = extractionTarget;
             this.SystemPrompt = systemPrompt;
             this.CiteSources = citeSources;
             this.ConfidenceScores = confidenceScores;

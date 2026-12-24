@@ -81,10 +81,6 @@ namespace LlamaParse
         /// <param name="updatedAt">
         /// Update datetime
         /// </param>
-        /// <param name="parsePlanLevel">
-        /// [Deprecated] Whether the organization is a Parse Premium customer.<br/>
-        /// Default Value: DEFAULT
-        /// </param>
         /// <param name="stripeCustomerId">
         /// The Stripe customer ID for the organization.
         /// </param>
@@ -102,7 +98,6 @@ namespace LlamaParse
             string name,
             global::System.DateTime? createdAt,
             global::System.DateTime? updatedAt,
-            global::LlamaParse.ParsePlanLevel? parsePlanLevel,
             string? stripeCustomerId,
             object? featureFlags,
             global::System.Collections.Generic.Dictionary<string, bool>? products)
@@ -111,7 +106,6 @@ namespace LlamaParse
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
-            this.ParsePlanLevel = parsePlanLevel;
             this.StripeCustomerId = stripeCustomerId;
             this.FeatureFlags = featureFlags;
             this.Products = products;

@@ -1,4 +1,6 @@
 
+#pragma warning disable CS0618 // Type or member is obsolete
+
 #nullable enable
 
 namespace LlamaParse
@@ -40,6 +42,7 @@ namespace LlamaParse
         /// Default Value: true
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("generate_additional_metadata")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public bool? GenerateAdditionalMetadata { get; set; }
 
         /// <summary>
@@ -47,6 +50,7 @@ namespace LlamaParse
         /// Default Value: false
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("use_experimental_processing")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public bool? UseExperimentalProcessing { get; set; }
 
         /// <summary>
@@ -62,12 +66,14 @@ namespace LlamaParse
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("table_merge_sensitivity")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::LlamaParse.JsonConverters.SpreadsheetV1ParametersTableMergeSensitivityJsonConverter))]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::LlamaParse.SpreadsheetV1ParametersTableMergeSensitivity? TableMergeSensitivity { get; set; }
 
         /// <summary>
         /// Deprecated: controlled by `tier`. Optional specialization mode for domain-specific extraction. Supported values: 'financial-standard', 'financial-enhanced', 'financial-precise'. Default None uses the general-purpose pipeline. Honored only on `agentic`.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("specialization")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? Specialization { get; set; }
 
         /// <summary>
@@ -100,24 +106,9 @@ namespace LlamaParse
         /// <param name="extractionRange">
         /// A1 notation of the range to extract a single region from. If None, the entire sheet is used.
         /// </param>
-        /// <param name="generateAdditionalMetadata">
-        /// Deprecated: controlled by `tier`. Whether to generate additional metadata (title, description) for each extracted region. Honored only on `agentic`.<br/>
-        /// Default Value: true
-        /// </param>
-        /// <param name="useExperimentalProcessing">
-        /// Deprecated: controlled by `tier`. Enables experimental processing. Honored only on `agentic`.<br/>
-        /// Default Value: false
-        /// </param>
         /// <param name="flattenHierarchicalTables">
         /// Return a flattened dataframe when a detected table is recognized as hierarchical.<br/>
         /// Default Value: false
-        /// </param>
-        /// <param name="tableMergeSensitivity">
-        /// Deprecated: controlled by `tier`. Influences how likely similar-looking regions are merged into a single table. Honored only on `agentic`.<br/>
-        /// Default Value: strong
-        /// </param>
-        /// <param name="specialization">
-        /// Deprecated: controlled by `tier`. Optional specialization mode for domain-specific extraction. Supported values: 'financial-standard', 'financial-enhanced', 'financial-precise'. Default None uses the general-purpose pipeline. Honored only on `agentic`.
         /// </param>
         /// <param name="productType">
         /// Product type.
@@ -130,22 +121,14 @@ namespace LlamaParse
             global::System.Collections.Generic.IList<string>? sheetNames,
             bool? includeHiddenCells,
             string? extractionRange,
-            bool? generateAdditionalMetadata,
-            bool? useExperimentalProcessing,
             bool? flattenHierarchicalTables,
-            global::LlamaParse.SpreadsheetV1ParametersTableMergeSensitivity? tableMergeSensitivity,
-            string? specialization,
             string productType = "spreadsheet_v1")
         {
             this.Tier = tier;
             this.SheetNames = sheetNames;
             this.IncludeHiddenCells = includeHiddenCells;
             this.ExtractionRange = extractionRange;
-            this.GenerateAdditionalMetadata = generateAdditionalMetadata;
-            this.UseExperimentalProcessing = useExperimentalProcessing;
             this.FlattenHierarchicalTables = flattenHierarchicalTables;
-            this.TableMergeSensitivity = tableMergeSensitivity;
-            this.Specialization = specialization;
             this.ProductType = productType;
         }
 
